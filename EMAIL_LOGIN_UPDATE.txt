@@ -1,0 +1,5 @@
+Upgrade realizat:
+- login cu email
+- creare user cu email
+- validare email duplicat
+- autentificare email + parola

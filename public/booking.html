@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Programare Online Fitness</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="public-booking-body">
+  <main class="public-booking-shell">
+    <section class="public-hero">
+      <div>
+        <span class="public-badge">🏋️ Online Booking</span>
+        <h1>Programează-te rapid la sală</h1>
+        <p>
+          Alege trainerul, tipul ședinței, ziua și ora. Programarea va fi trimisă către recepție pentru confirmare.
+        </p>
+      </div>
+
+      <div class="public-hero-card">
+        <b>Programări rapide</b>
+        <span>Individual / Grup</span>
+      </div>
+    </section>
+
+    <section class="public-booking-grid">
+      <form id="publicBookingForm" class="card public-booking-card">
+        <h2>📅 Fă o programare</h2>
+
+        <label>Nume complet</label>
+        <input id="publicName" required placeholder="Ex: Popescu Andrei" />
+
+        <label>Telefon</label>
+        <input id="publicPhone" required placeholder="Ex: 07xxxxxxxx" />
+
+        <label>Email opțional</label>
+        <input id="publicEmail" type="email" placeholder="email@exemplu.ro" />
+
+        <label>Trainer</label>
+        <select id="publicTrainer" required>
+          <option value="">Alege trainer</option>
+        </select>
+
+        <label>Tip ședință</label>
+        <select id="publicType" required>
+          <option value="individual">Individual</option>
+          <option value="group">Grup</option>
+        </select>
+
+        <div id="publicGroupBox" class="hidden">
+          <label>Grupă</label>
+          <select id="publicGroupName">
+            <option value="">Alege grupa</option>
+            <option value="Full Body">Full Body</option>
+            <option value="HIIT">HIIT</option>
+            <option value="Functional">Functional</option>
+            <option value="Pilates">Pilates</option>
+            <option value="Stretching">Stretching</option>
+          </select>
+        </div>
+
+        <label>Data</label>
+        <input id="publicDate" type="date" required />
+
+        <label>Ora</label>
+        <select id="publicTime" required>
+          <option value="">Alege ora</option>
+        </select>
+
+        <label>Durată</label>
+        <select id="publicDuration">
+          <option value="60">60 minute</option>
+          <option value="90">90 minute</option>
+          <option value="120">120 minute</option>
+        </select>
+
+        <label>Observații</label>
+        <textarea id="publicNotes" rows="4" placeholder="Ex: prima ședință, prefer seara etc."></textarea>
+
+        <input id="publicWebsite" class="bot-field" tabindex="-1" autocomplete="off" />
+
+        <button type="submit" id="publicSubmitBtn">Trimite programarea</button>
+
+        <p id="publicBookingMessage" class="public-message"></p>
+      </form>
+
+      <aside class="card public-info-card">
+        <h2>ℹ️ Detalii</h2>
+        <div id="publicAvailabilityBox"></div>
+
+        <div class="public-info-item">
+          <b>Programare individuală</b>
+          <span>Se verifică automat dacă trainerul este liber.</span>
+        </div>
+
+        <div class="public-info-item">
+          <b>Programare grup</b>
+          <span>Maximum 40 persoane / grupă.</span>
+        </div>
+
+        <div class="public-info-item">
+          <b>Status inițial</b>
+          <span>Programarea intră ca „În așteptare”.</span>
+        </div>
+
+        <a href="/" class="public-back-link">Autentificare staff / client</a>
+      </aside>
+    </section>
+  </main>
+
+  <script src="public-booking.js"></script>
+</body>
+</html>

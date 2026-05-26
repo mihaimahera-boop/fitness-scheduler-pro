@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness Scheduler Pro</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <button id="mobileMenuBtn" class="mobile-menu-btn hidden" type="button">☰</button>
+
+  <aside id="appSidebar" class="app-sidebar hidden">
+    <div class="sidebar-brand">
+      <div class="brand-icon">🏋️</div>
+      <div>
+        <strong>Fitness Pro</strong>
+        <small>Gym Management</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button data-scroll-target="dashboard" type="button">📊 Dashboard</button>
+      <button data-scroll-target="calendar" type="button">📅 Calendar</button>
+      <button data-scroll-target="crm" type="button">👤 CRM</button>
+      <button data-scroll-target="payments" type="button">💳 Plăți</button>
+      <button data-scroll-target="memberships" type="button">🎫 Abonamente</button>
+      <button data-scroll-target="users" type="button">🧑‍💼 Useri</button>
+      <button data-scroll-target="notifications" type="button">🔔 Notificări</button>
+      <button data-scroll-target="qr-checkin" type="button">📷 QR Check-In</button>
+      <button data-scroll-target="smart-memberships" type="button">🎫 Smart Memberships</button>
+      <button data-scroll-target="payroll" type="button">💼 Payroll</button>
+      <button data-scroll-target="pos" type="button">🧾 POS</button>
+      <button data-scroll-target="fitness-plans" type="button">🏋️ Workout & Meal</button>
+      <button data-scroll-target="ai-assistant" type="button">🤖 AI Assistant</button>
+      <button data-scroll-target="public-booking-admin" type="button">🌐 Online Booking</button>
+      <button data-scroll-target="mobile-push-center" type="button">📱 Mobile</button>
+      <button data-scroll-target="video-workouts" type="button">🎥 Video</button>
+      <button data-scroll-target="supplement-store" type="button">🛒 Store</button>
+      <button data-scroll-target="nutrition-scanner" type="button">🥗 Nutrition</button>
+      <button data-scroll-target="ai-business-automation" type="button">🤖 AI Business</button>
+      <button data-scroll-target="mobile-command-center" type="button">📱 Mobile</button>
+      <button data-scroll-target="saas-commercial" type="button">💼 SaaS</button>
+      <button data-scroll-target="ai-body-scanner" type="button">📸 Body Scan</button>
+      <button data-scroll-target="social-fitness-platform" type="button">🌍 Social</button>
+      <button data-scroll-target="backup" type="button">📦 Backup</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button id="themeToggleBtn" type="button">🌗 Schimbă tema</button>
+      <button id="installAppBtn" class="hidden" type="button">📲 Instalează aplicația</button>
+    </div>
+  </aside>
+
+  <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
+  <div id="toastBox" class="toast-box"></div>
+
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card auth-card">
+      <span class="brand-badge">FITNESS PRO</span>
+      <h1>🏋️ Portal Fitness</h1>
+      <p class="auth-subtitle">Clientul își face cont, iar adminul și trainerul se pot loga din același loc.</p>
+
+      <div class="auth-grid">
+        <div class="auth-box">
+          <h2>Intră în cont</h2>
+          <input id="loginUsername" placeholder="Email sau username" value="admin" />
+          <input id="loginPassword" type="password" placeholder="Parolă" value="admin123" />
+          <button id="loginBtn">Intră în aplicație</button>
+          <p id="loginError" class="form-error"></p>
+          <p class="hint">Admin: admin / admin123 • Trainer: alex / alex123 • Client: client / client123</p>
+        </div>
+
+        <div class="auth-box auth-box-accent">
+          <h2>Cont nou client</h2>
+          <input id="registerName" placeholder="Nume complet" />
+          <input id="registerEmail" type="email" placeholder="Email" />
+          <input id="registerPhone" placeholder="Telefon" />
+          <input id="registerPassword" type="password" placeholder="Parolă" />
+          <button id="registerClientBtn">Creează cont client</button>
+          <p id="registerError" class="form-error"></p>
+          <p class="hint">După creare, intri automat în pagina de client.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="adminApp" class="app hidden">
+    <header class="topbar">
+      <div>
+        <div class="brand-badge small">SQLITE DATABASE</div>
+        <h1>Fitness Scheduler Pro</h1>
+        <p id="currentUserLabel"></p>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeBtn" type="button">🌙 / ☀️</button>
+        <button id="logoutBtn" class="danger" type="button">Logout</button>
+      </div>
+    <button data-scroll-target="smart-gym-iot" type="button">🚪 Smart Gym</button>
+    </header>
+
+    <section class="dashboard-grid">
+      <div class="stat-card"><span>💰</span><h3 id="todayRevenue">0 lei</h3><p>Venit azi</p></div>
+      <div class="stat-card"><span>📈</span><h3 id="monthRevenue">0 lei</h3><p>Venit luna curentă</p></div>
+      <div class="stat-card"><span>👥</span><h3 id="activeClients">0</h3><p>Clienți activi</p></div>
+      <div class="stat-card"><span>✅</span><h3 id="todayAppointmentsCount">0</h3><p>Programări azi</p></div>
+      <div class="stat-card"><span>🎫</span><h3 id="expiredMemberships">0</h3><p>Abonamente expirate</p></div>
+      <div class="stat-card"><span>⏳</span><h3 id="waitingCount">0</h3><p>Waiting list</p></div>
+    </section>
+
+    <section class="grid">
+      <div class="card form-card">
+        <h2>➕ Programare nouă</h2>
+        <input id="name" placeholder="Nume client" />
+        <input id="phone" placeholder="Telefon" />
+        <select id="trainer"><option>Alex</option><option>Maria</option><option>Andrei</option></select>
+        <select id="type"><option value="individual">Individual</option><option value="group">Grup</option></select>
+        <input id="groupName" class="hidden" placeholder="Nume grupă" />
+        <input id="date" type="date" />
+        <input id="time" type="time" />
+        <select id="duration"><option value="60">1 oră</option><option value="90">1.5 ore</option><option value="120">2 ore</option></select>
+        <input id="price" type="number" placeholder="Preț" min="0" />
+        <select id="paymentAccount"><option>Cash</option><option>Card</option><option>Transfer bancar</option><option>Revolut</option></select>
+        <button id="saveAppointmentBtn" type="button">Salvează programarea</button>
+      </div>
+
+      <div class="card calendar-card">
+        <h2>📅 Calendar</h2>
+        <div id="calendar"></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card admin-only">
+        <h2>🎫 Abonamente</h2>
+        <input id="membershipClient" placeholder="Nume client" />
+        <select id="membershipType">
+          <option value="8 sedinte">8 ședințe</option>
+          <option value="12 sedinte">12 ședințe</option>
+          <option value="Nelimitat">Nelimitat</option>
+        </select>
+        <input id="membershipTotal" type="number" placeholder="Total ședințe" value="8" />
+        <input id="membershipExpiry" type="date" />
+        <button id="saveMembershipBtn" type="button">Salvează abonament</button>
+        <div id="membershipsList"></div>
+      </div>
+
+      <div class="card">
+        <h2>✅ Programări azi / Check-in</h2>
+        <input id="searchInput" placeholder="Caută nume/telefon" />
+        <div id="todayAppointments"></div>
+      </div>
+    </section>
+
+
+
+
+
+    <section id="dashboard" class="card admin-only analytics-dashboard app-section">
+      <div class="section-title-row">
+        <div>
+          <h2>📊 Analytics Dashboard Premium</h2>
+          <p class="empty-text">Indicatori rapizi pentru sală, venituri, traineri și clienți.</p>
+        </div>
+        <select id="analyticsPeriod">
+          <option value="7">Ultimele 7 zile</option>
+          <option value="30" selected>Ultimele 30 zile</option>
+          <option value="90">Ultimele 90 zile</option>
+          <option value="365">Ultimul an</option>
+        </select>
+      </div>
+
+      <div id="analyticsKpis" class="analytics-kpis"></div>
+
+      <div class="analytics-grid">
+        <div class="analytics-chart-card">
+          <h3>Venituri pe zile</h3>
+          <canvas id="revenueChart"></canvas>
+        </div>
+
+        <div class="analytics-chart-card">
+          <h3>Programări pe traineri</h3>
+          <canvas id="trainerChart"></canvas>
+        </div>
+
+        <div class="analytics-chart-card">
+          <h3>Tipuri programări</h3>
+          <canvas id="typeChart"></canvas>
+        </div>
+
+        <div class="analytics-chart-card">
+          <h3>Ore aglomerate</h3>
+          <canvas id="busyHoursChart"></canvas>
+        </div>
+      </div>
+
+      <div class="analytics-grid small">
+        <div class="analytics-list-card">
+          <h3>🏆 Top clienți</h3>
+          <div id="topClientsList"></div>
+        </div>
+
+        <div class="analytics-list-card">
+          <h3>💪 Top traineri</h3>
+          <div id="topTrainersList"></div>
+        </div>
+
+        <div class="analytics-list-card">
+          <h3>⚠️ Anulări</h3>
+          <div id="cancellationStats"></div>
+        </div>
+
+        <div class="analytics-list-card">
+          <h3>🎫 Abonamente</h3>
+          <div id="membershipAnalytics"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="crm" class="grid admin-only app-section">
+      <div class="card">
+        <h2>👤 CRM Client</h2>
+        <input id="crmSearch" placeholder="Caută client după nume sau telefon" />
+        <div id="crmClientList"></div>
+      </div>
+
+      <div class="card">
+        <h2>📈 Profil client</h2>
+        <input id="crmClientId" type="hidden" />
+        <input id="crmName" placeholder="Nume client" />
+        <input id="crmPhone" placeholder="Telefon" />
+        <input id="crmEmail" placeholder="Email" />
+        <input id="crmAge" type="number" placeholder="Vârstă" />
+        <input id="crmHeight" type="number" placeholder="Înălțime cm" />
+        <input id="crmWeight" type="number" placeholder="Greutate kg" />
+        <select id="crmGoal">
+          <option value="">Alege obiectiv</option>
+          <option value="slabire">Slăbire</option>
+          <option value="masa_musculara">Masă musculară</option>
+          <option value="tonifiere">Tonifiere</option>
+          <option value="recuperare">Recuperare</option>
+          <option value="mentinere">Menținere</option>
+        </select>
+        <textarea id="crmNotes" placeholder="Note trainer / observații"></textarea>
+        <button id="saveClientProfileBtn" type="button">Salvează profil</button>
+        <div id="crmStats"></div>
+      </div>
+    </section>
+
+    <section class="grid admin-only">
+      <div class="card">
+        <h2>⚖️ Progres client</h2>
+        <input id="progressClientId" type="hidden" />
+        <input id="progressDate" type="date" />
+        <input id="progressWeight" type="number" placeholder="Greutate kg" />
+        <input id="progressBodyFat" type="number" placeholder="Body fat %" />
+        <input id="progressChest" type="number" placeholder="Piept cm" />
+        <input id="progressWaist" type="number" placeholder="Talie cm" />
+        <input id="progressHips" type="number" placeholder="Șold cm" />
+        <textarea id="progressNotes" placeholder="Observații progres"></textarea>
+        <button id="saveProgressBtn" type="button">Adaugă progres</button>
+      </div>
+
+      <div class="card">
+        <h2>📜 Istoric client</h2>
+        <div id="clientHistory"></div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <section id="social-fitness-platform" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🌍 Social Fitness Platform</h2>
+        <p class="muted-text">
+          Feed intern pentru sală: postări, like-uri, comentarii, challenge-uri și leaderboard.
+        </p>
+
+        <label>Autor</label>
+        <input id="socialAuthor" placeholder="Ex: Alex / Maria / Mihai" />
+
+        <label>Tip postare</label>
+        <select id="socialPostType">
+          <option value="announcement">Anunț sală</option>
+          <option value="trainer">Postare trainer</option>
+          <option value="client_progress">Progres client</option>
+          <option value="motivation">Motivație</option>
+          <option value="transformation">Transformare</option>
+        </select>
+
+        <textarea id="socialPostText" rows="4" placeholder="Scrie o postare pentru comunitate..."></textarea>
+
+        <button id="createSocialPostBtn" type="button">Publică postarea</button>
+
+        <div id="socialFeedBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>🏆 Challenge-uri</h2>
+
+        <input id="challengeTitle" placeholder="Titlu challenge" />
+        <textarea id="challengeDescription" rows="3" placeholder="Descriere challenge"></textarea>
+
+        <div class="grid-two">
+          <input id="challengeGoal" type="number" placeholder="Obiectiv numeric" />
+          <input id="challengeUnit" placeholder="Unitate: kg, km, check-in-uri" />
+        </div>
+
+        <input id="challengeEndDate" type="date" />
+
+        <button id="createChallengeBtn" type="button">Creează challenge</button>
+
+        <div id="challengesBox"></div>
+      </div>
+    </section>
+
+    <section id="social-gamification" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🥇 Leaderboard lunar</h2>
+        <div id="leaderboardBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>🎖️ Badges & Achievements</h2>
+        <div id="badgesBox"></div>
+      </div>
+    </section>
+
+    <section id="community-wall" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🔥 Community Wall</h2>
+        <div id="communityWallBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>📊 Social Analytics</h2>
+        <div id="socialAnalyticsBox"></div>
+      </div>
+    </section>
+
+    <section id="ai-body-scanner" class="grid admin-only app-section">
+      <div class="card">
+        <h2>📸 AI Body Scanner</h2>
+        <p class="muted-text">
+          Încarcă poze de progres, măsurători și generează analiză AI estimativă.
+        </p>
+
+        <label>Client</label>
+        <input id="bodyClientName" placeholder="Nume client" />
+
+        <label>Poză progres</label>
+        <input id="bodyPhotoInput" type="file" accept="image/*" />
+
+        <div class="grid-two">
+          <input id="bodyWeight" type="number" placeholder="Greutate kg" />
+          <input id="bodyFat" type="number" placeholder="Body fat %" />
+        </div>
+
+        <div class="grid-two">
+          <input id="bodyChest" type="number" placeholder="Piept cm" />
+          <input id="bodyWaist" type="number" placeholder="Talie cm" />
+        </div>
+
+        <div class="grid-two">
+          <input id="bodyArm" type="number" placeholder="Braț cm" />
+          <input id="bodyThigh" type="number" placeholder="Coapsă cm" />
+        </div>
+
+        <textarea id="bodyNotes" rows="3" placeholder="Observații / obiectiv client"></textarea>
+
+        <div class="admin-toolbar">
+          <button id="saveBodyScanBtn" type="button">Salvează scanare</button>
+          <button id="generateBodyAiBtn" type="button">Generează analiză AI</button>
+        </div>
+
+        <div id="bodyAiResultBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>🧍 Transformation Dashboard</h2>
+        <div id="bodyTransformationBox"></div>
+      </div>
+    </section>
+
+    <section id="progress-gallery" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🖼️ Before / After Gallery</h2>
+        <div id="progressGalleryBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>📏 Measurements Timeline</h2>
+        <div id="measurementsTimelineBox"></div>
+      </div>
+    </section>
+
+    <section id="physique-score" class="grid admin-only app-section">
+      <div class="card">
+        <h2>💪 Physique Score</h2>
+        <div id="physiqueScoreBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>💡 Recomandări transformare</h2>
+        <div id="bodyRecommendationsBox"></div>
+      </div>
+    </section>
+
+    <section id="saas-commercial" class="grid admin-only app-section">
+      <div class="card">
+        <h2>💼 SaaS Commercial</h2>
+        <p class="muted-text">Licență, planuri, trial, branding și billing pentru o singură locație.</p>
+        <div id="licenseStatusBox"></div>
+        <div class="pricing-grid">
+          <div class="pricing-card"><h3>Basic</h3><b>99 lei/lună</b><p>Programări, clienți, calendar</p><button type="button" onclick="selectSaasPlan('basic')">Alege Basic</button></div>
+          <div class="pricing-card featured"><h3>Pro</h3><b>199 lei/lună</b><p>CRM, plăți, analytics, notificări</p><button type="button" onclick="selectSaasPlan('pro')">Alege Pro</button></div>
+          <div class="pricing-card"><h3>Premium</h3><b>399 lei/lună</b><p>AI, PWA, store, nutriție, automation</p><button type="button" onclick="selectSaasPlan('premium')">Alege Premium</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>🎨 Branding sală</h2>
+        <label>Nume sală</label><input id="brandGymName" placeholder="Ex: Mihai Fitness Club" />
+        <label>Logo URL</label><input id="brandLogoUrl" placeholder="https://..." />
+        <label>Culoare principală</label><input id="brandPrimaryColor" type="color" value="#bef264" />
+        <label>Culoare accent</label><input id="brandAccentColor" type="color" value="#22c55e" />
+        <button id="saveBrandingBtn" type="button">Salvează branding</button>
+      </div>
+    </section>
+    <section id="commercial-admin" class="grid admin-only app-section">
+      <div class="card"><h2>🧾 Billing Dashboard</h2><div id="billingDashboardBox"></div></div>
+      <div class="card"><h2>🛡️ Super Admin / Audit Log</h2><div class="admin-toolbar"><button id="exportFullDataBtn" type="button">Export complet date</button><button id="createAutoBackupBtn" type="button">Backup automat acum</button></div><div id="auditLogBox"></div></div>
+    </section>
+    <section id="onboarding-saas" class="grid admin-only app-section">
+      <div class="card"><h2>🚀 Onboarding setup</h2><input id="onboardingGymName" placeholder="Nume sală" /><input id="onboardingOwnerName" placeholder="Nume owner / manager" /><input id="onboardingPhone" placeholder="Telefon contact" /><select id="onboardingPlan"><option value="trial">Trial 14 zile</option><option value="basic">Basic</option><option value="pro">Pro</option><option value="premium">Premium</option></select><button id="saveOnboardingBtn" type="button">Finalizează setup</button></div>
+      <div class="card"><h2>📊 Usage Analytics</h2><div id="usageAnalyticsBox"></div></div>
+    </section>
+
+    <section id="mobile-command-center" class="grid admin-only app-section">
+      <div class="card">
+        <h2>📱 Mobile Command Center</h2>
+        <p class="muted-text">
+          Experiență mobilă premium: quick actions, push center, offline mode și dashboard rapid.
+        </p>
+
+        <div class="mobile-quick-actions">
+          <button id="mobileQuickBookingBtn" type="button">➕ Programare rapidă</button>
+          <button id="mobileQuickCheckinBtn" type="button">✅ Check-in rapid</button>
+          <button id="mobileQuickQrBtn" type="button">📷 QR Check-in</button>
+          <button id="enablePushBtn" type="button">🔔 Activează notificări</button>
+        </div>
+
+        <div id="mobileStatusBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>🔔 Push Notifications</h2>
+
+        <input id="pushTitle" placeholder="Titlu notificare" />
+        <textarea id="pushMessage" rows="3" placeholder="Mesaj notificare"></textarea>
+
+        <select id="pushTarget">
+          <option value="all">Toți utilizatorii</option>
+          <option value="clients">Clienți</option>
+          <option value="trainers">Traineri</option>
+          <option value="inactive">Clienți inactivi</option>
+        </select>
+
+        <button id="sendPushDemoBtn" type="button">Trimite notificare demo</button>
+
+        <div id="pushHistoryBox"></div>
+      </div>
+    </section>
+
+    <section id="mobile-smart-dashboard" class="grid admin-only app-section">
+      <div class="card">
+        <h2>⚡ Smart Mobile Dashboard</h2>
+        <div id="mobileDashboardBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>📶 Offline Sync</h2>
+        <div id="offlineSyncBox"></div>
+        <button id="syncOfflineQueueBtn" type="button">Sincronizează manual</button>
+      </div>
+    </section>
+
+    <section id="ai-business-automation" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🤖 AI Business Automation</h2>
+        <p class="muted-text">
+          Analiză automată pentru retenție, venituri, clienți inactivi și recomandări business.
+        </p>
+
+        <div class="admin-toolbar">
+          <button id="generateBusinessInsightsBtn" type="button">Generează AI Insights</button>
+          <button id="createMarketingCampaignBtn" type="button">Creează campanie automată</button>
+        </div>
+
+        <div id="businessInsightsBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>📈 Forecast venituri</h2>
+        <div id="revenueForecastBox"></div>
+      </div>
+    </section>
+
+    <section id="retention-automation" class="grid admin-only app-section">
+      <div class="card">
+        <h2>⚠️ Clienți cu risc de abandon</h2>
+        <div id="churnRiskBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>📣 Campanii automate</h2>
+        <div id="marketingCampaignsBox"></div>
+      </div>
+    </section>
+
+    <section id="smart-recommendations" class="grid admin-only app-section">
+      <div class="card">
+        <h2>💡 Recomandări AI</h2>
+        <div id="smartRecommendationsBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>⏰ Peak Hours</h2>
+        <div id="peakHoursBox"></div>
+      </div>
+    </section>
+
+    <section id="nutrition-scanner" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🥗 AI Nutrition Scanner</h2>
+        <p class="muted-text">
+          Adaugă mese, coduri de bare, macro-uri și tracking nutrițional pentru clienți.
+        </p>
+
+        <label>Client</label>
+        <input id="nutritionClientName" placeholder="Nume client" />
+
+        <label>Produs / masă</label>
+        <input id="nutritionFoodName" placeholder="Ex: Piept de pui cu orez" />
+
+        <label>Cod bare / QR</label>
+        <div class="inline-actions">
+          <input id="nutritionBarcode" placeholder="Cod bare" />
+          <button id="scanBarcodeBtn" type="button">Scanează</button>
+        </div>
+
+        <label>Calorii</label>
+        <input id="nutritionCalories" type="number" placeholder="kcal" />
+
+        <div class="three-cols">
+          <div>
+            <label>Proteine</label>
+            <input id="nutritionProtein" type="number" placeholder="g" />
+          </div>
+          <div>
+            <label>Carbo</label>
+            <input id="nutritionCarbs" type="number" placeholder="g" />
+          </div>
+          <div>
+            <label>Grăsimi</label>
+            <input id="nutritionFat" type="number" placeholder="g" />
+          </div>
+        </div>
+
+        <label>Tip masă</label>
+        <select id="nutritionMealType">
+          <option value="breakfast">Mic dejun</option>
+          <option value="lunch">Prânz</option>
+          <option value="dinner">Cină</option>
+          <option value="snack">Gustare</option>
+        </select>
+
+        <label>Data</label>
+        <input id="nutritionDate" type="date" />
+
+        <div class="admin-toolbar">
+          <button id="aiEstimateNutritionBtn" type="button">Estimare AI</button>
+          <button id="saveNutritionEntryBtn" type="button">Salvează masa</button>
+          <button id="clearNutritionBtn" type="button">Curăță</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📊 Dashboard nutriție</h2>
+        <div id="nutritionDashboard"></div>
+        <div id="nutritionEntriesList"></div>
+      </div>
+    </section>
+
+    <section id="body-tracker" class="grid admin-only app-section">
+      <div class="card">
+        <h2>⚖️ Body Tracker</h2>
+
+        <input id="bodyClientName" placeholder="Nume client" />
+        <input id="bodyWeight" type="number" placeholder="Greutate kg" />
+        <input id="bodyFat" type="number" placeholder="Body fat %" />
+        <input id="bodyWater" type="number" placeholder="Apă litri / zi" />
+        <input id="bodyDate" type="date" />
+
+        <button id="saveBodyEntryBtn" type="button">Salvează progres</button>
+      </div>
+
+      <div class="card">
+        <h2>📈 Progres client</h2>
+        <div id="bodyTrackerList"></div>
+      </div>
+    </section>
+
+    <section id="client-nutrition" class="client-only app-section card">
+      <h2>🥗 Nutriția mea</h2>
+
+      <div id="clientNutritionDashboard"></div>
+
+      <h3>Adaugă masă</h3>
+      <input id="clientNutritionFoodName" placeholder="Produs / masă" />
+      <input id="clientNutritionBarcode" placeholder="Cod bare opțional" />
+      <input id="clientNutritionCalories" type="number" placeholder="Calorii" />
+
+      <div class="three-cols">
+        <input id="clientNutritionProtein" type="number" placeholder="Proteine" />
+        <input id="clientNutritionCarbs" type="number" placeholder="Carbo" />
+        <input id="clientNutritionFat" type="number" placeholder="Grăsimi" />
+      </div>
+
+      <select id="clientNutritionMealType">
+        <option value="breakfast">Mic dejun</option>
+        <option value="lunch">Prânz</option>
+        <option value="dinner">Cină</option>
+        <option value="snack">Gustare</option>
+      </select>
+
+      <button id="clientSaveNutritionBtn" type="button">Salvează masa</button>
+
+      <h3>Istoric mese</h3>
+      <div id="clientNutritionEntriesList"></div>
+    </section>
+
+    <section id="supplement-store" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🛒 Supplement Store</h2>
+        <p class="muted-text">Adaugă produse, stocuri, reduceri și comenzi pentru magazinul sălii.</p>
+
+        <input id="productName" placeholder="Nume produs" />
+        <select id="productCategory">
+          <option value="protein">Proteină</option>
+          <option value="preworkout">Pre-workout</option>
+          <option value="creatine">Creatină</option>
+          <option value="vitamins">Vitamine</option>
+          <option value="accessories">Accesorii</option>
+        </select>
+        <input id="productPrice" type="number" placeholder="Preț" />
+        <input id="productStock" type="number" placeholder="Stoc" />
+        <input id="productImage" placeholder="Link imagine opțional" />
+        <textarea id="productDescription" rows="3" placeholder="Descriere produs"></textarea>
+
+        <div class="admin-toolbar">
+          <button id="saveProductBtn" type="button">Salvează produs</button>
+          <button id="clearProductBtn" type="button">Curăță</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📦 Produse</h2>
+        <div class="filters-row">
+          <input id="productSearchInput" placeholder="Caută produs..." />
+          <select id="productCategoryFilter">
+            <option value="all">Toate</option>
+            <option value="protein">Proteină</option>
+            <option value="preworkout">Pre-workout</option>
+            <option value="creatine">Creatină</option>
+            <option value="vitamins">Vitamine</option>
+            <option value="accessories">Accesorii</option>
+          </select>
+        </div>
+        <div id="productsList"></div>
+      </div>
+    </section>
+
+    <section id="store-orders" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🎟️ Coduri promo</h2>
+        <input id="promoCodeName" placeholder="Cod promo, ex: FIT10" />
+        <input id="promoDiscount" type="number" placeholder="Discount %" />
+        <button id="savePromoBtn" type="button">Salvează cod</button>
+        <div id="promoCodesList"></div>
+      </div>
+
+      <div class="card">
+        <h2>📋 Comenzi magazin</h2>
+        <div id="storeOrdersList"></div>
+      </div>
+    </section>
+
+    <section id="store-analytics" class="grid admin-only app-section">
+      <div class="card stat-card">
+        <h2>💰 Venit produse</h2>
+        <div id="storeRevenueBox" class="big-stat">0 lei</div>
+      </div>
+
+      <div class="card stat-card">
+        <h2>⚠️ Stoc redus</h2>
+        <div id="lowStockBox"></div>
+      </div>
+    </section>
+
+    <section id="client-store" class="client-only app-section card">
+      <h2>🛒 Magazin suplimente</h2>
+      <div class="filters-row">
+        <input id="clientProductSearchInput" placeholder="Caută produs..." />
+        <select id="clientProductCategoryFilter">
+          <option value="all">Toate</option>
+          <option value="protein">Proteină</option>
+          <option value="preworkout">Pre-workout</option>
+          <option value="creatine">Creatină</option>
+          <option value="vitamins">Vitamine</option>
+          <option value="accessories">Accesorii</option>
+        </select>
+      </div>
+      <div id="clientProductsList"></div>
+
+      <h3>Coșul meu</h3>
+      <div id="clientCartList"></div>
+      <input id="clientPromoCode" placeholder="Cod promo opțional" />
+      <button id="clientCheckoutBtn" type="button">Finalizează comanda</button>
+    </section>
+
+    <section id="video-workouts" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🎥 Video Workout Platform</h2>
+        <p class="muted-text">
+          Adaugă lecții video pentru exerciții, antrenamente sau tutoriale.
+        </p>
+
+        <label>Titlu video</label>
+        <input id="videoTitle" placeholder="Ex: Full Body pentru începători" />
+
+        <label>Categorie</label>
+        <select id="videoCategory">
+          <option value="workout">Workout</option>
+          <option value="exercise">Exercițiu</option>
+          <option value="nutrition">Nutriție</option>
+          <option value="mobility">Mobilitate</option>
+          <option value="recovery">Recuperare</option>
+        </select>
+
+        <label>Nivel</label>
+        <select id="videoLevel">
+          <option value="incepator">Începător</option>
+          <option value="mediu">Mediu</option>
+          <option value="avansat">Avansat</option>
+        </select>
+
+        <label>Link video YouTube / Vimeo / MP4</label>
+        <input id="videoUrl" placeholder="https://..." />
+
+        <label>Descriere</label>
+        <textarea id="videoDescription" rows="4" placeholder="Descriere scurtă"></textarea>
+
+        <label>Client asignat opțional</label>
+        <input id="videoClientName" placeholder="Lasă gol pentru toți clienții" />
+
+        <div class="admin-toolbar">
+          <button id="saveVideoWorkoutBtn" type="button">Salvează video</button>
+          <button id="clearVideoFormBtn" type="button">Curăță formular</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📚 Biblioteca video</h2>
+        <div class="filters-row">
+          <input id="videoSearchInput" placeholder="Caută video..." />
+          <select id="videoCategoryFilter">
+            <option value="all">Toate categoriile</option>
+            <option value="workout">Workout</option>
+            <option value="exercise">Exercițiu</option>
+            <option value="nutrition">Nutriție</option>
+            <option value="mobility">Mobilitate</option>
+            <option value="recovery">Recuperare</option>
+          </select>
+        </div>
+        <div id="videoWorkoutList"></div>
+      </div>
+    </section>
+
+    <section id="client-video-workouts" class="client-only app-section card">
+      <h2>🎥 Video workout-urile mele</h2>
+      <div id="clientVideoWorkoutList"></div>
+    </section>
+
+    <section id="mobile-push-center" class="grid admin-only app-section">
+      <div class="card">
+        <h2>📱 Mobile App Experience</h2>
+        <p class="muted-text">
+          Activează experiența mobilă, instalează aplicația pe telefon și pornește notificările.
+        </p>
+
+        <div class="admin-toolbar">
+          <button id="installPwaBtn" type="button">Instalează aplicația</button>
+          <button id="enablePushBtn" type="button">Activează notificări</button>
+          <button id="testNotificationBtn" type="button">Trimite notificare test</button>
+        </div>
+
+        <div id="mobileAppStatus" class="mobile-status-box"></div>
+      </div>
+
+      <div class="card">
+        <h2>🔔 Reminder automat</h2>
+
+        <label>Client</label>
+        <input id="pushClientName" placeholder="Nume client" />
+
+        <label>Mesaj</label>
+        <textarea id="pushMessageText" rows="4" placeholder="Ex: Salut! Nu uita de antrenamentul de azi."></textarea>
+
+        <label>Trimite peste minute</label>
+        <input id="pushDelayMinutes" type="number" min="1" value="10" />
+
+        <button id="schedulePushBtn" type="button">Programează reminder</button>
+
+        <div id="scheduledPushList"></div>
+      </div>
+    </section>
+
+    <section id="public-booking-admin" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🌐 Link programări online</h2>
+        <p class="muted-text">
+          Trimite acest link clienților noi. Programările intră automat în calendar cu status „În așteptare”.
+        </p>
+
+        <input id="publicBookingLink" readonly value="/booking.html" />
+
+        <div class="admin-toolbar">
+          <button id="copyPublicBookingLinkBtn" type="button">Copiază link</button>
+          <a href="/booking.html" target="_blank" class="button-link">Deschide pagina publică</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🕒 Cereri online recente</h2>
+        <div id="publicBookingsList"></div>
+      </div>
+    </section>
+
+    <section id="ai-assistant" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🤖 AI Fitness Assistant</h2>
+
+        <label>Client analizat</label>
+        <input id="aiClientName" placeholder="Nume client" />
+
+        <label>Obiectiv principal</label>
+        <select id="aiGoal">
+          <option value="slabire">Slăbire</option>
+          <option value="masa musculara">Masă musculară</option>
+          <option value="definire">Definire</option>
+          <option value="forta">Forță</option>
+          <option value="mentenanta">Mentenanță</option>
+        </select>
+
+        <label>Nivel client</label>
+        <select id="aiLevel">
+          <option value="incepator">Începător</option>
+          <option value="mediu">Mediu</option>
+          <option value="avansat">Avansat</option>
+        </select>
+
+        <label>Observații trainer</label>
+        <textarea id="aiNotes" rows="5" placeholder="Ex: clientul lipsește des, vrea să slăbească, are program încărcat etc."></textarea>
+
+        <div class="admin-toolbar">
+          <button id="runAiAnalysisBtn" type="button">Generează analiză AI</button>
+          <button id="saveAiMessageBtn" type="button">Salvează mesaj client</button>
+          <button id="printAiReportBtn" type="button">Print / PDF raport AI</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧠 Insight-uri AI</h2>
+        <div id="aiInsights"></div>
+      </div>
+    </section>
+
+    <section class="grid admin-only app-section">
+      <div class="card">
+        <h2>🏋️ Recomandări workout AI</h2>
+        <div id="aiWorkoutRecommendations"></div>
+      </div>
+
+      <div class="card">
+        <h2>🥗 Recomandări nutriție AI</h2>
+        <div id="aiMealRecommendations"></div>
+      </div>
+    </section>
+
+    <section class="grid admin-only app-section">
+      <div class="card">
+        <h2>📉 Risc abandon / retenție</h2>
+        <div id="aiRetention"></div>
+      </div>
+
+      <div class="card">
+        <h2>💬 Mesaj automat client</h2>
+        <textarea id="aiClientMessage" rows="8" placeholder="Mesajul generat apare aici"></textarea>
+      </div>
+    </section>
+
+    <section id="fitness-plans" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🏋️ Workout Builder</h2>
+
+        <label>Client</label>
+        <input id="workoutClientName" placeholder="Nume client" />
+
+        <label>Nume plan</label>
+        <input id="workoutPlanName" placeholder="Ex: Full Body Începător" />
+
+        <label>Obiectiv</label>
+        <select id="workoutGoal">
+          <option value="slabire">Slăbire</option>
+          <option value="masa musculara">Masă musculară</option>
+          <option value="definire">Definire</option>
+          <option value="forta">Forță</option>
+          <option value="mentenanta">Mentenanță</option>
+        </select>
+
+        <label>Nivel</label>
+        <select id="workoutLevel">
+          <option value="incepator">Începător</option>
+          <option value="mediu">Mediu</option>
+          <option value="avansat">Avansat</option>
+        </select>
+
+        <label>Exerciții</label>
+        <textarea id="workoutExercises" rows="8" placeholder="Ex:
+Genuflexiuni | Picioare | 4 seturi | 12 reps | 60 sec pauză
+Împins piept | Piept | 4 seturi | 10 reps | 90 sec pauză"></textarea>
+
+        <div class="admin-toolbar">
+          <button id="saveWorkoutPlanBtn" type="button">Salvează workout</button>
+          <button id="exportWorkoutPlanBtn" type="button">Print / PDF workout</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🥗 Meal Planner</h2>
+
+        <label>Client</label>
+        <input id="mealClientName" placeholder="Nume client" />
+
+        <label>Nume plan alimentar</label>
+        <input id="mealPlanName" placeholder="Ex: Definire 1800 kcal" />
+
+        <label>Calorii / zi</label>
+        <input id="mealCalories" type="number" placeholder="1800" />
+
+        <label>Proteine / Carbo / Grăsimi</label>
+        <div class="triple-input">
+          <input id="mealProtein" type="number" placeholder="Proteine g" />
+          <input id="mealCarbs" type="number" placeholder="Carbo g" />
+          <input id="mealFat" type="number" placeholder="Grăsimi g" />
+        </div>
+
+        <label>Mese</label>
+        <textarea id="mealItems" rows="8" placeholder="Ex:
+Mic dejun | Omletă + ovăz | 450 kcal
+Prânz | Piept pui + orez | 650 kcal
+Cină | Somon + salată | 550 kcal"></textarea>
+
+        <div class="admin-toolbar">
+          <button id="saveMealPlanBtn" type="button">Salvează meal plan</button>
+          <button id="exportMealPlanBtn" type="button">Print / PDF meal plan</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid admin-only app-section">
+      <div class="card">
+        <h2>📚 Biblioteca exerciții</h2>
+
+        <input id="exerciseName" placeholder="Nume exercițiu" />
+        <select id="exerciseMuscle">
+          <option value="Piept">Piept</option>
+          <option value="Spate">Spate</option>
+          <option value="Picioare">Picioare</option>
+          <option value="Umeri">Umeri</option>
+          <option value="Brațe">Brațe</option>
+          <option value="Abdomen">Abdomen</option>
+          <option value="Cardio">Cardio</option>
+        </select>
+        <select id="exerciseDifficulty">
+          <option value="incepator">Începător</option>
+          <option value="mediu">Mediu</option>
+          <option value="avansat">Avansat</option>
+        </select>
+        <textarea id="exerciseInstructions" rows="4" placeholder="Instrucțiuni"></textarea>
+        <button id="saveExerciseBtn" type="button">Adaugă exercițiu</button>
+
+        <input id="exerciseSearch" placeholder="Caută exercițiu / grupă" />
+        <div id="exerciseLibrary"></div>
+      </div>
+
+      <div class="card">
+        <h2>📈 Progres client</h2>
+
+        <input id="progressClientName" placeholder="Nume client" />
+        <input id="progressDate" type="date" />
+        <div class="triple-input">
+          <input id="progressWeight" type="number" placeholder="Greutate kg" />
+          <input id="progressBodyFat" type="number" placeholder="Body fat %" />
+          <input id="progressCalories" type="number" placeholder="Calorii medii" />
+        </div>
+        <textarea id="progressNotes" rows="4" placeholder="Observații progres"></textarea>
+        <button id="saveProgressBtn" type="button">Salvează progres</button>
+
+        <div id="fitnessProgressList"></div>
+      </div>
+    </section>
+
+    <section class="grid admin-only app-section">
+      <div class="card">
+        <h2>📋 Planuri workout</h2>
+        <input id="workoutSearch" placeholder="Caută client / plan" />
+        <div id="workoutPlansList"></div>
+      </div>
+
+      <div class="card">
+        <h2>🥗 Planuri alimentare</h2>
+        <input id="mealSearch" placeholder="Caută client / plan" />
+        <div id="mealPlansList"></div>
+      </div>
+    </section>
+
+    <section id="pos" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🧾 POS / Casă</h2>
+
+        <label>Client</label>
+        <input id="posClientName" placeholder="Nume client" />
+
+        <label>Produs / Serviciu</label>
+        <select id="posItemType">
+          <option value="Abonament">Abonament</option>
+          <option value="Sedinta individuala">Ședință individuală</option>
+          <option value="Sedinta grup">Ședință grup</option>
+          <option value="Produs">Produs</option>
+          <option value="Alt serviciu">Alt serviciu</option>
+        </select>
+
+        <label>Descriere</label>
+        <input id="posDescription" placeholder="Ex: Abonament 8 ședințe" />
+
+        <label>Sumă</label>
+        <input id="posAmount" type="number" placeholder="0" />
+
+        <label>Metodă plată</label>
+        <select id="posPaymentMethod">
+          <option value="cash">Cash</option>
+          <option value="card">Card</option>
+          <option value="revolut">Revolut</option>
+          <option value="transfer">Transfer bancar</option>
+        </select>
+
+        <label>Tip document</label>
+        <select id="posDocumentType">
+          <option value="receipt">Bon / chitanță</option>
+          <option value="invoice">Factură</option>
+        </select>
+
+        <div class="admin-toolbar">
+          <button id="savePosSaleBtn" type="button">Încasează</button>
+          <button id="printLastReceiptBtn" type="button">Printează ultimul bon</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📄 Bon / Factură</h2>
+        <div id="receiptPreview" class="receipt-preview">
+          <p class="empty-text">După încasare, documentul apare aici.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid admin-only app-section">
+      <div class="card">
+        <h2>📊 Raport casă</h2>
+        <input id="cashReportDate" type="date" />
+        <div class="admin-toolbar">
+          <button id="loadCashReportBtn" type="button">Afișează raport</button>
+          <button id="closeCashDayBtn" type="button">Închide ziua</button>
+          <button id="exportPosCsvBtn" type="button">Export POS CSV</button>
+        </div>
+        <div id="cashReport"></div>
+      </div>
+
+      <div class="card">
+        <h2>🧾 Tranzacții POS</h2>
+        <div id="posTransactions"></div>
+      </div>
+    </section>
+
+    <section id="payroll" class="grid admin-only app-section">
+      <div class="card">
+        <h2>💼 Payroll traineri</h2>
+
+        <label>Luna raportului</label>
+        <input id="payrollMonth" type="month" />
+
+        <label>Trainer</label>
+        <select id="payrollTrainer">
+          <option value="all">Toți trainerii</option>
+          <option>Alex</option>
+          <option>Maria</option>
+          <option>Andrei</option>
+        </select>
+
+        <label>Comision % din încasări</label>
+        <input id="payrollPercent" type="number" value="30" />
+
+        <label>Plată fixă / ședință</label>
+        <input id="payrollFixedPerSession" type="number" value="0" />
+
+        <label>Bonus</label>
+        <input id="payrollBonus" type="number" value="0" />
+
+        <label>Penalizare</label>
+        <input id="payrollPenalty" type="number" value="0" />
+
+        <div class="admin-toolbar">
+          <button id="calculatePayrollBtn" type="button">Calculează payroll</button>
+          <button id="exportPayrollBtn" type="button">Export payroll CSV</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📊 Rezumat payroll</h2>
+        <div id="payrollSummary"></div>
+      </div>
+    </section>
+
+    <section class="grid admin-only app-section">
+      <div class="card">
+        <h2>🏆 Performanță traineri</h2>
+        <div id="trainerPerformance"></div>
+      </div>
+
+      <div class="card">
+        <h2>📜 Detaliu payroll</h2>
+        <div id="payrollDetails"></div>
+      </div>
+    </section>
+
+    <section id="smart-memberships" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🎫 Smart Memberships</h2>
+        <input id="smartMembershipClient" placeholder="Nume client" />
+        <select id="smartMembershipType"><option value="8 sedinte">8 ședințe</option><option value="12 sedinte">12 ședințe</option><option value="Nelimitat">Nelimitat</option><option value="Personalizat">Personalizat</option></select>
+        <input id="smartMembershipTotal" type="number" placeholder="Număr ședințe" value="8" />
+        <input id="smartMembershipStart" type="date" />
+        <input id="smartMembershipEnd" type="date" />
+        <input id="smartMembershipPrice" type="number" placeholder="Preț abonament" />
+        <select id="smartMembershipStatus"><option value="active">Activ</option><option value="frozen">Înghețat</option><option value="expired">Expirat</option></select>
+        <button id="saveSmartMembershipBtn" type="button">Salvează abonament smart</button>
+      </div>
+      <div class="card">
+        <h2>🧠 Automatizări abonamente</h2>
+        <div class="admin-toolbar"><button id="runMembershipAutomationBtn" type="button">Rulează verificare abonamente</button><button id="exportMembershipsBtn" type="button">Export abonamente CSV</button></div>
+        <div id="smartMembershipAlerts"></div>
+      </div>
+    </section>
+    <section class="grid admin-only app-section">
+      <div class="card"><h2>📋 Lista abonamente smart</h2><input id="smartMembershipSearch" placeholder="Caută client / tip abonament" /><div id="smartMembershipList"></div></div>
+      <div class="card"><h2>📜 Istoric consum ședințe</h2><div id="membershipUsageHistory"></div></div>
+    </section>
+
+    <section id="qr-checkin" class="grid admin-only app-section">
+      <div class="card">
+        <h2>📷 QR Check-In</h2>
+        <p class="empty-text">Scanează QR-ul clientului pentru check-in rapid.</p>
+
+        <div class="admin-toolbar">
+          <button id="startQrScannerBtn" type="button">Pornește camera</button>
+          <button id="stopQrScannerBtn" type="button" class="danger">Oprește camera</button>
+        </div>
+
+        <div id="qrReader" class="qr-reader"></div>
+        <div id="qrScanResult"></div>
+      </div>
+
+      <div class="card">
+        <h2>✅ Prezență live</h2>
+        <div id="liveCheckins"></div>
+      </div>
+    </section>
+
+    <section class="grid admin-only app-section">
+      <div class="card">
+        <h2>🪪 QR Client</h2>
+        <p class="empty-text">Alege clientul din CRM, apoi generează QR-ul.</p>
+        <div id="clientQrBox" class="client-qr-box">
+          <p class="empty-text">Nu este selectat niciun client.</p>
+        </div>
+        <button id="generateClientQrBtn" type="button">Generează QR pentru client selectat</button>
+      </div>
+
+      <div class="card">
+        <h2>📜 Istoric Check-In</h2>
+        <div id="checkinHistory"></div>
+      </div>
+    </section>
+
+    <section id="notifications" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🔔 Notificări programări</h2>
+        <p class="empty-text">
+          Aici apar automat programările care urmează în următoarele 24h.
+        </p>
+
+        <div class="admin-toolbar">
+          <select id="notificationWindow">
+            <option value="2">Următoarele 2 ore</option>
+            <option value="6">Următoarele 6 ore</option>
+            <option value="24" selected>Următoarele 24 ore</option>
+            <option value="48">Următoarele 48 ore</option>
+          </select>
+
+          <button id="refreshNotificationsBtn" type="button">Reîmprospătează</button>
+        </div>
+
+        <div id="notificationsList"></div>
+      </div>
+
+      <div class="card">
+        <h2>⚙️ Mesaj WhatsApp implicit</h2>
+        <textarea id="defaultReminderMessage">Salut, {nume}! Îți reamintim de programarea la fitness din {data}, ora {ora}, cu {trainer}. Te așteptăm!</textarea>
+        <button id="saveReminderTemplateBtn" type="button">Salvează mesajul</button>
+
+        <h3>Variabile disponibile:</h3>
+        <p class="empty-text">
+          {nume}, {data}, {ora}, {trainer}, {tip}, {grup}
+        </p>
+      </div>
+    </section>
+
+    <section id="payments" class="grid admin-only app-section">
+      <div class="card">
+        <h2>💳 Încasare plată</h2>
+        <input id="paymentClient" placeholder="Nume client" />
+        <select id="paymentType">
+          <option value="abonament">Abonament</option>
+          <option value="sedinta">Ședință individuală</option>
+          <option value="grup">Ședință grup</option>
+          <option value="restanta">Restanță</option>
+          <option value="altceva">Altceva</option>
+        </select>
+        <input id="paymentAmount" type="number" min="0" placeholder="Sumă încasată" />
+        <select id="paymentMethod">
+          <option>Cash</option>
+          <option>Card</option>
+          <option>Transfer bancar</option>
+          <option>Revolut</option>
+        </select>
+        <input id="paymentDate" type="date" />
+        <textarea id="paymentNotes" placeholder="Observații"></textarea>
+        <button id="savePaymentBtn" type="button">Salvează plata</button>
+      </div>
+
+      <div class="card">
+        <h2>📒 Istoric plăți</h2>
+        <div class="admin-toolbar">
+          <input id="paymentSearch" placeholder="Caută client / tip / metodă" />
+          <select id="paymentMethodFilter">
+            <option value="all">Toate metodele</option>
+            <option>Cash</option>
+            <option>Card</option>
+            <option>Transfer bancar</option>
+            <option>Revolut</option>
+          </select>
+        </div>
+        <div id="paymentsList"></div>
+      </div>
+    </section>
+
+    <section class="grid admin-only">
+      <div class="card">
+        <h2>⚠️ Restanțe / datorii</h2>
+        <input id="debtClient" placeholder="Nume client" />
+        <input id="debtAmount" type="number" min="0" placeholder="Sumă datorată" />
+        <input id="debtDueDate" type="date" />
+        <textarea id="debtNotes" placeholder="Motiv / observații"></textarea>
+        <button id="saveDebtBtn" type="button">Adaugă restanță</button>
+        <div id="debtsList"></div>
+      </div>
+
+      <div class="card">
+        <h2>📊 Raport financiar avansat</h2>
+        <div id="advancedFinancialReport"></div>
+      </div>
+    </section>
+
+    <section id="users" class="grid admin-only app-section">
+      <div class="card">
+        <h2>👥 Utilizatori</h2>
+        <input id="newUserName" placeholder="Nume" />
+        <input id="newUsername" placeholder="Email" />
+        <input id="newPassword" placeholder="Parolă" />
+        <select id="newRole"><option value="client">Client</option><option value="trainer">Trainer</option><option value="admin">Admin</option></select>
+        <button id="createUserBtn" type="button">Adaugă user</button>
+        <div id="usersList"></div>
+      </div>
+
+      <div class="card">
+        <h2>📊 Rapoarte</h2>
+        <div id="paymentReport"></div>
+        <div id="paymentAccountReport"></div>
+        <div id="groupReport"></div>
+      </div>
+    </section>
+
+    <section class="card admin-only">
+      <h2>📦 Export / Backup</h2>
+      <button id="exportCsvBtn" type="button">Export CSV</button>
+      <button id="downloadBackupBtn" type="button">Backup JSON</button>
+      <input id="importBackupInput" type="file" accept="application/json" />
+    </section>
+
+
+    <section class="card admin-only">
+      <h2>🧑‍💼 Panou Admin — Useri / Traineri / Clienți</h2>
+
+      <div class="admin-toolbar">
+        <input id="adminUserSearch" placeholder="Caută user după nume, username sau rol" />
+        <select id="adminRoleFilter">
+          <option value="all">Toate rolurile</option>
+          <option value="admin">Admin</option>
+          <option value="trainer">Trainer</option>
+          <option value="client">Client</option>
+        </select>
+      </div>
+
+      <div id="adminUsersTable"></div>
+    </section>
+
+    <div id="userEditModal" class="modal hidden">
+      <div class="modal-card">
+        <h2>Editează user</h2>
+        <input id="editUserId" type="hidden" />
+        <input id="editUserName" placeholder="Nume" />
+        <input id="editUsername" placeholder="Email" />
+        <select id="editUserRole">
+          <option value="client">Client</option>
+          <option value="trainer">Trainer</option>
+          <option value="admin">Admin</option>
+        </select>
+        <div class="actions">
+          <button id="saveUserEditBtn" type="button">Salvează user</button>
+          <button id="deleteUserBtn" class="danger" type="button">Șterge user</button>
+          <button id="closeUserEditBtn" type="button">Închide</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="grid">
+      <div class="card">
+        <h2>🔐 Schimbă parola mea</h2>
+        <input id="oldPassword" type="password" placeholder="Parola veche" />
+        <input id="newPassword" type="password" placeholder="Parola nouă" />
+        <input id="confirmNewPassword" type="password" placeholder="Confirmă parola nouă" />
+        <button id="changePasswordBtn" type="button">Schimbă parola</button>
+      </div>
+
+      <div class="card admin-only">
+        <h2>🛠️ Resetare parolă user</h2>
+        <select id="resetUserSelect"></select>
+        <input id="resetUserPassword" type="password" placeholder="Parola nouă pentru user" />
+        <button id="resetUserPasswordBtn" type="button">Resetează parola userului</button>
+      </div>
+    </section>
+
+  
+    <section id="smart-gym-iot" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🚪 Smart Gym Access Control</h2>
+        <p class="muted-text">QR/NFC access, validare abonament, check-in automat și control acces sală.</p>
+
+        <label>Nume client</label>
+        <input id="accessClientName" placeholder="Ex: Mihai Popescu" />
+
+        <label>Cod QR / NFC</label>
+        <input id="accessCode" placeholder="Scanează sau introdu codul" />
+
+        <label>Tip acces</label>
+        <select id="accessMethod">
+          <option value="qr">QR</option>
+          <option value="nfc">NFC</option>
+          <option value="manual">Manual</option>
+          <option value="turnstile">Turnichet</option>
+        </select>
+
+        <div class="admin-toolbar">
+          <button id="validateAccessBtn" type="button">Validează acces</button>
+          <button id="generateAccessCodeBtn" type="button">Generează cod client</button>
+        </div>
+
+        <div id="accessResultBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>📡 IoT Device Management</h2>
+
+        <input id="iotDeviceName" placeholder="Nume device: Turnichet intrare" />
+        <select id="iotDeviceType">
+          <option value="turnstile">Turnichet</option>
+          <option value="locker">Smart locker</option>
+          <option value="scale">Smart scale</option>
+          <option value="sensor">Senzor ocupare</option>
+          <option value="equipment">Echipament fitness</option>
+          <option value="panic">Panic button</option>
+        </select>
+        <select id="iotDeviceStatus">
+          <option value="online">Online</option>
+          <option value="offline">Offline</option>
+          <option value="maintenance">Mentenanță</option>
+          <option value="alert">Alertă</option>
+        </select>
+
+        <button id="addIotDeviceBtn" type="button">Adaugă device</button>
+
+        <div id="iotDevicesBox"></div>
+      </div>
+    </section>
+
+    <section id="gym-occupancy" class="grid admin-only app-section">
+      <div class="card">
+        <h2>👥 Live Gym Capacity</h2>
+        <div class="grid-two">
+          <input id="occupancyCurrent" type="number" placeholder="Persoane în sală acum" />
+          <input id="occupancyMax" type="number" placeholder="Capacitate maximă" />
+        </div>
+        <button id="saveOccupancyBtn" type="button">Actualizează ocuparea</button>
+        <div id="occupancyBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>🔥 Heatmap aparate</h2>
+        <input id="equipmentName" placeholder="Aparat / zonă: Bench Press" />
+        <input id="equipmentUsage" type="number" placeholder="Utilizări azi" />
+        <button id="saveEquipmentUsageBtn" type="button">Salvează utilizare</button>
+        <div id="equipmentHeatmapBox"></div>
+      </div>
+    </section>
+
+    <section id="smart-lockers-health" class="grid admin-only app-section">
+      <div class="card">
+        <h2>🔐 Smart Lockers</h2>
+        <input id="lockerNumber" placeholder="Locker nr." />
+        <select id="lockerStatus">
+          <option value="free">Liber</option>
+          <option value="occupied">Ocupat</option>
+          <option value="blocked">Blocat</option>
+          <option value="maintenance">Mentenanță</option>
+        </select>
+        <button id="saveLockerBtn" type="button">Salvează locker</button>
+        <div id="lockersBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>⌚ Health Sync Ready</h2>
+        <div id="healthSyncBox"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <main id="clientApp" class="app hidden">
+    <header class="topbar">
+      <div>
+        <div class="brand-badge small">CLIENT PORTAL</div>
+        <h1>Programările mele</h1>
+        <p id="clientUserLabel"></p>
+      </div>
+      <div class="topbar-actions">
+        <button id="clientThemeBtn" type="button">🌙 / ☀️</button>
+        <button id="clientLogoutBtn" class="danger" type="button">Logout</button>
+      </div>
+    </header>
+
+    <section class="dashboard-grid">
+      <div class="stat-card"><span>🎫</span><h3 id="clientRemaining">0</h3><p>Ședințe rămase</p></div>
+      <div class="stat-card"><span>📌</span><h3 id="clientMembershipStatus">-</h3><p>Abonament</p></div>
+      <div class="stat-card"><span>📅</span><h3 id="clientNextAppointment">-</h3><p>Următoarea programare</p></div>
+    </section>
+
+    <section class="grid client-grid">
+      <div class="card form-card">
+        <h2>Fă o programare</h2>
+        <input id="clientName" placeholder="Nume" />
+        <input id="clientPhone" placeholder="Telefon" />
+        <select id="clientTrainer"><option value="">Alege trainer</option><option>Alex</option><option>Maria</option><option>Andrei</option></select>
+        <select id="clientType"><option value="individual">Individual</option><option value="group">Grup</option></select>
+        <input id="clientGroupName" class="hidden" placeholder="Nume grupă" />
+        <input id="clientDate" type="date" />
+        <input id="clientTime" type="time" />
+        <select id="clientDuration"><option value="60">1 oră</option><option value="90">1.5 ore</option><option value="120">2 ore</option></select>
+        <button id="clientBookBtn" type="button">Trimite programarea</button>
+      </div>
+
+      <div class="card">
+        <h2>Istoric programări</h2>
+        <div id="clientAppointments"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🔐 Schimbă parola mea</h2>
+      <input id="clientOldPassword" type="password" placeholder="Parola veche" />
+      <input id="clientNewPassword" type="password" placeholder="Parola nouă" />
+      <input id="clientConfirmNewPassword" type="password" placeholder="Confirmă parola nouă" />
+      <button id="clientChangePasswordBtn" type="button">Schimbă parola</button>
+    </section>
+
+
+    <section class="grid client-only app-section">
+      <div class="card">
+        <h2>🏋️ Planul meu de antrenament</h2>
+        <div id="clientWorkoutPlan"></div>
+      </div>
+      <div class="card">
+        <h2>🥗 Planul meu alimentar</h2>
+        <div id="clientMealPlan"></div>
+      </div>
+    </section>
+
+    <section class="grid client-only app-section">
+      <div class="card">
+        <h2>📈 Progresul meu</h2>
+        <div id="clientFitnessProgress"></div>
+      </div>
+      <div class="card">
+        <h2>✅ Check workout</h2>
+        <div id="clientWorkoutChecklist"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="editModal" class="modal hidden">
+    <div class="modal-card">
+      <h2>Editare programare</h2>
+      <input id="editId" type="hidden" />
+      <input id="editName" placeholder="Nume client" />
+      <input id="editPhone" placeholder="Telefon" />
+      <select id="editTrainer"><option>Alex</option><option>Maria</option><option>Andrei</option></select>
+      <select id="editType"><option value="individual">Individual</option><option value="group">Grup</option></select>
+      <input id="editGroupName" placeholder="Nume grupă" />
+      <input id="editDate" type="date" />
+      <input id="editTime" type="time" />
+      <select id="editDuration"><option value="60">1 oră</option><option value="90">1.5 ore</option><option value="120">2 ore</option></select>
+      <input id="editPrice" type="number" placeholder="Preț" min="0" />
+      <select id="editPaymentAccount"><option>Cash</option><option>Card</option><option>Transfer bancar</option><option>Revolut</option><option>Client booking</option></select>
+      <select id="editStatus"><option value="pending">În așteptare</option><option value="confirmed">Confirmată</option><option value="done">Finalizată</option><option value="cancelled">Anulată</option></select>
+      <div class="actions">
+        <button id="updateAppointmentBtn" type="button">Actualizează</button>
+        <button id="deleteAppointmentBtn" class="danger" type="button">Șterge</button>
+        <button id="closeModalBtn" type="button">Închide</button>
+      </div>
+    </div>
+  </div>
+
+
+  <nav class="mobile-bottom-nav">
+    <button type="button" data-scroll-target="today-section">Azi</button>
+    <button type="button" data-scroll-target="calendar-section">Calendar</button>
+    <button type="button" data-scroll-target="clients-section">Clienți</button>
+    <button type="button" data-scroll-target="mobile-push-center">Mobile</button>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+
+  <nav class="mobile-bottom-nav">
+    <button type="button" data-scroll-target="today-section">Azi</button>
+    <button type="button" data-scroll-target="calendar-section">Calendar</button>
+    <button type="button" data-scroll-target="clients-section">Clienți</button>
+    <button type="button" data-scroll-target="mobile-push-center">Mobile</button>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <nav class="mobile-bottom-nav">
+    <button type="button" data-scroll-target="today-section">Azi</button>
+    <button type="button" data-scroll-target="calendar-section">Calendar</button>
+    <button type="button" data-scroll-target="clients-section">Clienți</button>
+    <button type="button" data-scroll-target="mobile-push-center">Mobile</button>
+  </nav>
+
+  <script src="https://unpkg.com/qrcode@1.5.4/build/qrcode.min.js"></script>
+
+  <nav class="mobile-bottom-nav">
+    <button type="button" data-scroll-target="today-section">Azi</button>
+    <button type="button" data-scroll-target="calendar-section">Calendar</button>
+    <button type="button" data-scroll-target="clients-section">Clienți</button>
+    <button type="button" data-scroll-target="mobile-push-center">Mobile</button>
+  </nav>
+
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <nav class="mobile-bottom-nav">
+    <button type="button" data-scroll-target="today-section">Azi</button>
+    <button type="button" data-scroll-target="calendar-section">Calendar</button>
+    <button type="button" data-scroll-target="clients-section">Clienți</button>
+    <button type="button" data-scroll-target="mobile-push-center">Mobile</button>
+  </nav>
+
+
+  <script>
+    // Curăță service worker / cache vechi ca browserul să nu mai încarce app.js vechi
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((reg) => reg.unregister());
+      });
+    }
+    if (window.caches) {
+      caches.keys().then((keys) => keys.forEach((key) => caches.delete(key)));
+    }
+  </script>
+  <script src="app.js?v=35"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/service-worker.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

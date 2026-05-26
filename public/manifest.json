@@ -1,0 +1,10 @@
+{
+  "name": "Fitness Scheduler Pro",
+  "short_name": "FitnessPro",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#0f172a",
+  "description": "Fitness Scheduler Pro mobile PWA",
+  "icons": []
+}

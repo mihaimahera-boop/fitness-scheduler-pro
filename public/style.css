@@ -1,0 +1,2599 @@
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:radial-gradient(circle at top left,#203a12,#050b12 42%,#020617);color:#f8fafc}.hidden{display:none!important}button{cursor:pointer;border:none;font-weight:900;letter-spacing:.2px}input,select,textarea{width:100%;min-height:50px;padding:13px 15px;margin-bottom:12px;border-radius:16px;border:1px solid rgba(148,163,184,.22);background:rgba(2,6,23,.72);color:#f8fafc;font-size:15px;outline:none}input:focus,select:focus{border-color:#8cff00;box-shadow:0 0 0 3px rgba(140,255,0,.18)}.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at top,#29520d,#020617 55%)}.login-card{width:min(430px,100%);background:linear-gradient(180deg,rgba(15,23,42,.92),rgba(2,6,23,.96));border:1px solid rgba(140,255,0,.22);border-radius:30px;padding:34px;box-shadow:0 30px 80px rgba(0,0,0,.55)}.login-card h1{font-size:34px;margin:12px 0}.login-card p{color:#94a3b8}.login-card button,.card button,.topbar button,.modal-card button{min-height:45px;border-radius:14px;padding:0 16px;background:linear-gradient(135deg,#8cff00,#35d000);color:#052e16}.hint{font-size:12px}.brand-badge{display:inline-flex;padding:7px 12px;border-radius:999px;background:rgba(140,255,0,.14);color:#b8ff5c;font-size:12px;font-weight:900;border:1px solid rgba(140,255,0,.28)}.brand-badge.small{font-size:11px}.app{width:min(1500px,100%);margin:0 auto;padding:22px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px;margin-bottom:20px;border-radius:28px;background:linear-gradient(135deg,rgba(15,23,42,.9),rgba(2,6,23,.65));border:1px solid rgba(148,163,184,.16);box-shadow:0 20px 50px rgba(0,0,0,.28)}.topbar h1{margin:8px 0 4px;font-size:32px}.topbar p{margin:0;color:#94a3b8}.topbar-actions{display:flex;gap:10px;flex-wrap:wrap}.danger{background:linear-gradient(135deg,#ef4444,#b91c1c)!important;color:white!important}.dashboard-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:20px}.stat-card{padding:20px;border-radius:24px;background:linear-gradient(180deg,rgba(15,23,42,.88),rgba(2,6,23,.72));border:1px solid rgba(148,163,184,.14);box-shadow:0 18px 35px rgba(0,0,0,.25)}.stat-card span{font-size:24px}.stat-card h3{font-size:28px;margin:12px 0 4px;color:#b8ff5c}.stat-card p{margin:0;color:#94a3b8}.grid{display:grid;grid-template-columns:420px 1fr;gap:18px;margin-bottom:18px}.client-grid{grid-template-columns:420px 1fr}.card{background:linear-gradient(180deg,rgba(15,23,42,.9),rgba(2,6,23,.76));border:1px solid rgba(148,163,184,.15);border-radius:28px;padding:20px;box-shadow:0 22px 45px rgba(0,0,0,.24)}.card h2{margin:0 0 16px;font-size:21px}.calendar-card{min-width:0}.fc{color:#e5e7eb}.fc .fc-toolbar-title{font-size:20px}.fc .fc-button-primary{background:#65a30d;border-color:#65a30d}.fc .fc-scrollgrid,.fc-theme-standard td,.fc-theme-standard th{border-color:rgba(148,163,184,.18)}.fc .fc-col-header-cell{background:rgba(15,23,42,.85)}.fc .fc-timegrid-slot{height:42px}.fc-event{border:none!important;border-radius:10px!important;padding:4px!important;font-weight:800}.event-confirmed{background:#2563eb!important}.event-pending{background:#f59e0b!important;color:#111827!important}.event-done{background:#16a34a!important}.event-cancelled{background:#ef4444!important}.event-waiting{background:#9333ea!important}.today-card,.client-appointment-card,.membership-row,.user-row,.report-row{padding:14px;border-radius:18px;background:rgba(15,23,42,.74);border:1px solid rgba(148,163,184,.14);margin-bottom:12px}.today-card{cursor:pointer}.today-card:hover{border-color:rgba(140,255,0,.4);transform:translateY(-1px)}.today-card h3,.client-appointment-card h3{margin:0 0 8px}.today-card p,.client-appointment-card p{margin:6px 0;color:#cbd5e1}.inline-actions,.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.inline-actions button{background:rgba(140,255,0,.16);color:#d9ff99;min-height:36px}.membership-row,.user-row,.report-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr auto;gap:10px;align-items:center}.user-row{grid-template-columns:1fr auto}.report-row{grid-template-columns:1.4fr 1fr auto}.status-active{color:#8cff00}.status-expired,.status-empty{color:#fb7185}.empty-text{color:#94a3b8}.client-empty{min-height:240px;display:flex;align-items:center;justify-content:center;text-align:center;color:#94a3b8}.client-empty-icon{font-size:54px}.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}.modal-card{width:min(560px,100%);max-height:92vh;overflow:auto;background:#020617;border:1px solid rgba(140,255,0,.25);border-radius:28px;padding:24px;box-shadow:0 30px 90px rgba(0,0,0,.7)}body.light{background:#f4f7fb;color:#0f172a}body.light .card,body.light .topbar,body.light .stat-card,body.light .login-card,body.light .today-card,body.light .client-appointment-card,body.light .membership-row,body.light .user-row,body.light .report-row{background:white;color:#0f172a;border-color:#dbe2ea}body.light input,body.light select{background:#f8fafc;color:#0f172a;border-color:#cbd5e1}body.light .fc{color:#0f172a}body.light .fc .fc-col-header-cell{background:#f1f5f9}@media(max-width:1100px){.dashboard-grid{grid-template-columns:repeat(2,1fr)}.grid,.client-grid{grid-template-columns:1fr}}@media(max-width:650px){.app{padding:12px}.topbar{align-items:flex-start;flex-direction:column}.dashboard-grid{grid-template-columns:1fr}.membership-row,.report-row{grid-template-columns:1fr}.card{padding:15px;border-radius:22px}}
+
+.admin-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.admin-users-table {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-users-head,
+.admin-users-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1.2fr 120px 120px;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 18px;
+}
+
+.admin-users-head {
+  color: #9ca3af;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.admin-users-row {
+  background: rgba(15, 23, 42, .74);
+  border: 1px solid rgba(148, 163, 184, .16);
+}
+
+.role-pill {
+  width: fit-content;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.role-admin {
+  background: rgba(239, 68, 68, .18);
+  color: #fca5a5;
+}
+
+.role-trainer {
+  background: rgba(34, 197, 94, .18);
+  color: #86efac;
+}
+
+.role-client {
+  background: rgba(59, 130, 246, .18);
+  color: #93c5fd;
+}
+
+@media (max-width: 800px) {
+  .admin-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-users-head {
+    display: none;
+  }
+
+  .admin-users-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.payment-row,
+.debt-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+}
+
+.payment-row p,
+.debt-row p {
+  margin: 5px 0;
+  color: #94a3b8;
+}
+
+.payment-row small,
+.debt-row small {
+  color: #cbd5e1;
+}
+
+.payment-amount {
+  font-size: 20px;
+  font-weight: 1000;
+  color: #86efac;
+  white-space: nowrap;
+}
+
+.debt-paid {
+  opacity: .58;
+}
+
+.finance-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.finance-summary div {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(2, 6, 23, .55);
+  border: 1px solid rgba(148, 163, 184, .14);
+}
+
+.finance-summary span {
+  display: block;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.finance-summary b {
+  font-size: 24px;
+  color: #bef264;
+}
+
+textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+@media (max-width: 800px) {
+  .payment-row,
+  .debt-row {
+    grid-template-columns: 1fr;
+  }
+
+  .finance-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.notification-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+}
+
+.notification-row p {
+  margin: 5px 0;
+  color: #94a3b8;
+}
+
+.notification-row small {
+  color: #facc15;
+}
+
+.notification-sent {
+  opacity: .62;
+}
+
+.notification-sent small {
+  color: #86efac;
+}
+
+@media (max-width: 800px) {
+  .notification-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.crm-client-row,
+.history-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+  cursor: pointer;
+}
+
+.crm-client-row:hover,
+.history-row:hover {
+  border-color: rgba(190, 242, 100, .45);
+  transform: translateY(-1px);
+}
+
+.crm-client-row p,
+.history-row p {
+  margin: 5px 0;
+  color: #94a3b8;
+}
+
+.crm-client-row span {
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: rgba(190, 242, 100, .14);
+  color: #bef264;
+  font-weight: 900;
+}
+
+.crm-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.crm-stats div {
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(2, 6, 23, .55);
+  border: 1px solid rgba(148, 163, 184, .14);
+}
+
+.crm-stats span {
+  display: block;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.crm-stats b {
+  font-size: 22px;
+  color: #bef264;
+}
+
+@media (max-width: 800px) {
+  .crm-client-row,
+  .history-row {
+    grid-template-columns: 1fr;
+  }
+
+  .crm-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+.section-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.section-title-row select {
+  max-width: 220px;
+}
+
+.analytics-dashboard {
+  overflow: hidden;
+}
+
+.analytics-kpis {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.analytics-kpi {
+  position: relative;
+  overflow: hidden;
+  padding: 18px;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, .82);
+  border: 1px solid rgba(148, 163, 184, .16);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, .22);
+}
+
+.analytics-kpi::after {
+  content: "";
+  position: absolute;
+  inset: auto -30px -35px auto;
+  width: 110px;
+  height: 110px;
+  border-radius: 999px;
+  opacity: .18;
+  background: currentColor;
+}
+
+.analytics-kpi span {
+  display: block;
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.analytics-kpi b {
+  display: block;
+  font-size: 25px;
+  line-height: 1.1;
+  color: #f8fafc;
+}
+
+.analytics-kpi small {
+  display: block;
+  color: #cbd5e1;
+  margin-top: 8px;
+}
+
+.analytics-kpi.green { color: #22c55e; }
+.analytics-kpi.lime { color: #bef264; }
+.analytics-kpi.blue { color: #60a5fa; }
+.analytics-kpi.violet { color: #a78bfa; }
+.analytics-kpi.orange { color: #fb923c; }
+.analytics-kpi.red { color: #f87171; }
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.analytics-grid.small {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.analytics-chart-card,
+.analytics-list-card {
+  padding: 18px;
+  border-radius: 24px;
+  background: rgba(2, 6, 23, .56);
+  border: 1px solid rgba(148, 163, 184, .14);
+  min-height: 330px;
+}
+
+.analytics-list-card {
+  min-height: 240px;
+}
+
+.analytics-chart-card canvas {
+  width: 100% !important;
+  height: 260px !important;
+}
+
+.analytics-chart-card h3,
+.analytics-list-card h3 {
+  margin-top: 0;
+}
+
+.analytics-rank-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, .12);
+}
+
+.analytics-rank-row span {
+  color: #cbd5e1;
+}
+
+.analytics-rank-row b {
+  color: #bef264;
+}
+
+.danger-text span,
+.danger-text b {
+  color: #fca5a5;
+}
+
+@media (max-width: 1200px) {
+  .analytics-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .analytics-grid.small {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .section-title-row {
+    flex-direction: column;
+  }
+
+  .section-title-row select {
+    max-width: 100%;
+  }
+
+  .analytics-kpis,
+  .analytics-grid,
+  .analytics-grid.small {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================
+   ETAPA 10 - PREMIUM SHELL
+========================= */
+
+.with-sidebar .app {
+  max-width: none;
+  margin-left: 292px;
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+.app-sidebar {
+  position: fixed;
+  inset: 18px auto 18px 18px;
+  width: 260px;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: 30px;
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, .96), rgba(2, 6, 23, .96)),
+    radial-gradient(circle at top left, rgba(190, 242, 100, .2), transparent 35%);
+  border: 1px solid rgba(148, 163, 184, .18);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .42);
+  backdrop-filter: blur(18px);
+}
+
+.sidebar-brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 18px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #bef264, #22c55e);
+  color: #020617;
+  font-size: 24px;
+  box-shadow: 0 12px 35px rgba(190, 242, 100, .22);
+}
+
+.sidebar-brand strong {
+  display: block;
+  color: #f8fafc;
+  font-size: 18px;
+}
+
+.sidebar-brand small {
+  color: #94a3b8;
+}
+
+.sidebar-nav {
+  display: grid;
+  gap: 8px;
+}
+
+.sidebar-nav button,
+.sidebar-footer button {
+  width: 100%;
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  font-weight: 800;
+  box-shadow: none;
+}
+
+.sidebar-nav button:hover,
+.sidebar-footer button:hover {
+  background: rgba(148, 163, 184, .12);
+  border-color: rgba(190, 242, 100, .22);
+  transform: translateX(3px);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  display: grid;
+  gap: 8px;
+}
+
+.mobile-menu-btn {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 90;
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  padding: 0;
+  display: none;
+  place-items: center;
+}
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: rgba(2, 6, 23, .72);
+  backdrop-filter: blur(5px);
+}
+
+.app-section {
+  scroll-margin-top: 24px;
+}
+
+.toast-box {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  z-index: 120;
+  display: grid;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  min-width: 260px;
+  max-width: 380px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, .96);
+  border: 1px solid rgba(148, 163, 184, .18);
+  color: #f8fafc;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, .35);
+  transform: translateX(25px);
+  opacity: 0;
+  transition: .28s ease;
+  font-weight: 800;
+}
+
+.toast.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.toast-success {
+  border-color: rgba(34, 197, 94, .38);
+}
+
+.toast-warning {
+  border-color: rgba(250, 204, 21, .45);
+}
+
+/* Light theme */
+body.light-theme {
+  background:
+    radial-gradient(circle at top left, rgba(132, 204, 22, .18), transparent 30%),
+    linear-gradient(135deg, #f8fafc, #e2e8f0);
+  color: #0f172a;
+}
+
+body.light-theme .card,
+body.light-theme .analytics-chart-card,
+body.light-theme .analytics-list-card,
+body.light-theme .app-sidebar,
+body.light-theme .modal-card {
+  background: rgba(255, 255, 255, .88);
+  border-color: rgba(15, 23, 42, .12);
+  color: #0f172a;
+}
+
+body.light-theme h1,
+body.light-theme h2,
+body.light-theme h3,
+body.light-theme .sidebar-brand strong {
+  color: #0f172a;
+}
+
+body.light-theme input,
+body.light-theme select,
+body.light-theme textarea {
+  background: rgba(248, 250, 252, .94);
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, .14);
+}
+
+body.light-theme .empty-text,
+body.light-theme p,
+body.light-theme small,
+body.light-theme .sidebar-brand small {
+  color: #475569;
+}
+
+body.light-theme .sidebar-nav button,
+body.light-theme .sidebar-footer button {
+  color: #1e293b;
+}
+
+body.light-theme .analytics-kpi,
+body.light-theme .today-card,
+body.light-theme .payment-row,
+body.light-theme .debt-row,
+body.light-theme .crm-client-row,
+body.light-theme .history-row,
+body.light-theme .notification-row {
+  background: rgba(255, 255, 255, .8);
+  border-color: rgba(15, 23, 42, .12);
+}
+
+@media (max-width: 1000px) {
+  .with-sidebar .app {
+    margin-left: 0;
+    padding-left: 14px;
+    padding-right: 14px;
+    padding-top: 78px;
+  }
+
+  .app-sidebar {
+    transform: translateX(-115%);
+    transition: .28s ease;
+    inset: 12px auto 12px 12px;
+    width: min(82vw, 286px);
+  }
+
+  .app-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .mobile-menu-btn {
+    display: grid;
+  }
+
+  .topbar {
+    border-radius: 24px;
+  }
+
+  .grid,
+  .client-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (display-mode: standalone) {
+  .topbar {
+    padding-top: max(18px, env(safe-area-inset-top));
+  }
+}
+
+
+/* =========================
+   ETAPA 11 - QR CHECK-IN
+========================= */
+
+.qr-reader {
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(148, 163, 184, .18);
+  background: rgba(2, 6, 23, .55);
+  min-height: 280px;
+}
+
+.client-qr-box {
+  display: grid;
+  place-items: center;
+  min-height: 290px;
+  padding: 18px;
+  border-radius: 24px;
+  background: rgba(2, 6, 23, .48);
+  border: 1px dashed rgba(190, 242, 100, .35);
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.client-qr-box canvas {
+  background: #fff;
+  padding: 12px;
+  border-radius: 20px;
+  margin: 14px auto;
+}
+
+.qr-client-name b {
+  display: block;
+  color: #f8fafc;
+  font-size: 20px;
+}
+
+.qr-client-name span {
+  color: #94a3b8;
+}
+
+.scan-success,
+.scan-error {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(34, 197, 94, .12);
+  border: 1px solid rgba(34, 197, 94, .28);
+}
+
+.scan-error {
+  background: rgba(239, 68, 68, .12);
+  border-color: rgba(239, 68, 68, .3);
+  color: #fecaca;
+}
+
+.live-checkin-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(34, 197, 94, .22);
+}
+
+.live-checkin-row p {
+  margin: 5px 0;
+  color: #94a3b8;
+}
+
+body.light-theme .client-qr-box,
+body.light-theme .qr-reader,
+body.light-theme .live-checkin-row {
+  background: rgba(255, 255, 255, .82);
+  border-color: rgba(15, 23, 42, .12);
+}
+
+body.light-theme .qr-client-name b {
+  color: #0f172a;
+}
+
+@media (max-width: 800px) {
+  .live-checkin-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ETAPA 12 - SMART MEMBERSHIPS */
+.smart-membership-row,.membership-alert{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:15px;margin-bottom:12px;border-radius:20px;background:rgba(15,23,42,.78);border:1px solid rgba(148,163,184,.16)}
+.membership-title-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.membership-title-line b{font-size:18px}.membership-badge{display:inline-flex;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:900}.membership-badge.active,.membership-alert.active{color:#86efac;border-color:rgba(34,197,94,.32)}.membership-badge.warning,.membership-alert.warning{color:#fde68a;border-color:rgba(250,204,21,.38)}.membership-badge.expired,.membership-alert.expired{color:#fca5a5;border-color:rgba(239,68,68,.38)}.membership-badge.frozen,.membership-alert.frozen{color:#93c5fd;border-color:rgba(59,130,246,.38)}
+.membership-progress{height:9px;width:100%;margin-top:10px;border-radius:999px;overflow:hidden;background:rgba(148,163,184,.16)}.membership-progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#22c55e,#bef264)}.membership-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.membership-actions button{padding:9px 12px;border-radius:14px}.membership-alert{grid-template-columns:1fr}.membership-alert span{font-weight:900}body.light-theme .smart-membership-row,body.light-theme .membership-alert{background:rgba(255,255,255,.82);border-color:rgba(15,23,42,.12)}@media(max-width:800px){.smart-membership-row{grid-template-columns:1fr}.membership-actions{justify-content:flex-start}}
+
+
+/* =========================
+   ETAPA 13 - PAYROLL TRAINERI
+========================= */
+
+.payroll-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.payroll-kpi {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, .76);
+  border: 1px solid rgba(148, 163, 184, .16);
+}
+
+.payroll-kpi span {
+  display: block;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.payroll-kpi b {
+  display: block;
+  margin-top: 8px;
+  color: #f8fafc;
+  font-size: 22px;
+}
+
+.trainer-performance-row,
+.payroll-detail-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+}
+
+.trainer-rank {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #bef264, #22c55e);
+  color: #020617;
+  font-weight: 950;
+}
+
+.trainer-performance-row p,
+.payroll-detail-row p,
+.payroll-detail-row small {
+  display: block;
+  margin: 5px 0;
+  color: #94a3b8;
+}
+
+.payroll-detail-row {
+  grid-template-columns: 1fr auto;
+}
+
+.payroll-detail-row h3 {
+  margin-bottom: 8px;
+}
+
+.payroll-detail-row b {
+  display: block;
+  margin-bottom: 8px;
+  color: #bef264;
+}
+
+body.light-theme .payroll-kpi,
+body.light-theme .trainer-performance-row,
+body.light-theme .payroll-detail-row {
+  background: rgba(255, 255, 255, .82);
+  border-color: rgba(15, 23, 42, .12);
+}
+
+body.light-theme .payroll-kpi b {
+  color: #0f172a;
+}
+
+@media (max-width: 800px) {
+  .payroll-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trainer-performance-row,
+  .payroll-detail-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================
+   ETAPA 14 - POS / FACTURARE
+========================= */
+
+.receipt-preview {
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+}
+
+.receipt-paper {
+  width: min(100%, 340px);
+  padding: 22px;
+  border-radius: 18px;
+  background: #fff;
+  color: #111827;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .25);
+}
+
+.receipt-paper h3,
+.receipt-paper h2 {
+  color: #111827;
+  text-align: center;
+  margin: 8px 0;
+}
+
+.receipt-paper p {
+  color: #1f2937;
+  margin: 8px 0;
+}
+
+.receipt-paper hr {
+  border: 0;
+  border-top: 1px dashed #9ca3af;
+  margin: 14px 0;
+}
+
+.receipt-note {
+  text-align: center;
+  font-weight: 900;
+}
+
+.pos-transaction-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+  cursor: pointer;
+}
+
+.pos-transaction-row:hover {
+  border-color: rgba(190, 242, 100, .35);
+  transform: translateY(-1px);
+}
+
+.pos-transaction-row p {
+  margin: 5px 0 0;
+  color: #94a3b8;
+}
+
+.pos-transaction-row span {
+  font-weight: 950;
+  color: #bef264;
+}
+
+.cash-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cash-kpi {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, .76);
+  border: 1px solid rgba(148, 163, 184, .16);
+}
+
+.cash-kpi.wide {
+  grid-column: span 2;
+}
+
+.cash-kpi span {
+  display: block;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cash-kpi b {
+  display: block;
+  margin-top: 8px;
+  color: #f8fafc;
+  font-size: 22px;
+}
+
+body.light-theme .pos-transaction-row,
+body.light-theme .cash-kpi {
+  background: rgba(255, 255, 255, .82);
+  border-color: rgba(15, 23, 42, .12);
+}
+
+body.light-theme .cash-kpi b {
+  color: #0f172a;
+}
+
+@media (max-width: 800px) {
+  .pos-transaction-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cash-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cash-kpi.wide {
+    grid-column: span 1;
+  }
+}
+
+
+/* =========================
+   ETAPA 15 - WORKOUT + MEAL PLANNER
+========================= */
+
+.triple-input {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.fitness-row,
+.fitness-plan-card,
+.progress-row,
+.client-plan,
+.client-exercise,
+.workout-check {
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+}
+
+.fitness-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.fitness-row p,
+.fitness-row small,
+.fitness-plan-card p,
+.progress-row p,
+.progress-row small,
+.client-plan p {
+  display: block;
+  margin: 5px 0;
+  color: #94a3b8;
+}
+
+.fitness-plan-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: start;
+}
+
+.fitness-plan-head h3 {
+  margin: 0 0 6px;
+}
+
+.fitness-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.exercise-mini-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.exercise-mini-list span {
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(190, 242, 100, .10);
+  border: 1px solid rgba(190, 242, 100, .18);
+  color: #d9f99d;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.client-exercise {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  margin-top: 10px;
+  background: rgba(2, 6, 23, .34);
+}
+
+.client-exercise span {
+  color: #bef264;
+  font-weight: 800;
+}
+
+.workout-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.workout-check input {
+  width: 20px;
+  height: 20px;
+}
+
+.workout-check span {
+  font-weight: 850;
+}
+
+body.light-theme .fitness-row,
+body.light-theme .fitness-plan-card,
+body.light-theme .progress-row,
+body.light-theme .client-plan,
+body.light-theme .client-exercise,
+body.light-theme .workout-check {
+  background: rgba(255, 255, 255, .82);
+  border-color: rgba(15, 23, 42, .12);
+}
+
+body.light-theme .exercise-mini-list span {
+  background: rgba(34, 197, 94, .10);
+  color: #166534;
+  border-color: rgba(34, 197, 94, .20);
+}
+
+@media (max-width: 800px) {
+  .triple-input,
+  .fitness-row,
+  .fitness-plan-head,
+  .client-exercise {
+    grid-template-columns: 1fr;
+  }
+
+  .fitness-actions {
+    justify-content: flex-start;
+  }
+}
+
+
+/* =========================
+   ETAPA 16 - AI FITNESS ASSISTANT
+========================= */
+
+.ai-score-card {
+  padding: 20px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(190, 242, 100, .18), rgba(34, 197, 94, .08));
+  border: 1px solid rgba(190, 242, 100, .25);
+  margin-bottom: 14px;
+}
+
+.ai-score-card span {
+  color: #94a3b8;
+  font-weight: 900;
+}
+
+.ai-score-card b {
+  display: block;
+  margin-top: 8px;
+  font-size: 34px;
+  color: #bef264;
+}
+
+.ai-score-card p {
+  margin: 6px 0 0;
+  color: #f8fafc;
+  font-weight: 900;
+}
+
+.ai-insight,
+.ai-recommendation {
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+  color: #e5e7eb;
+  font-weight: 750;
+}
+
+.ai-insight.trainer {
+  border-color: rgba(190, 242, 100, .22);
+}
+
+.retention-box {
+  padding: 20px;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+}
+
+.retention-box h3 {
+  margin-top: 0;
+}
+
+.retention-box.low-risk h3 {
+  color: #86efac;
+}
+
+.retention-box.medium-risk h3 {
+  color: #fde68a;
+}
+
+.retention-box.danger-risk h3 {
+  color: #fca5a5;
+}
+
+.risk-meter {
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(148, 163, 184, .18);
+  margin: 16px 0;
+}
+
+.risk-meter span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e, #facc15, #ef4444);
+}
+
+.retention-box p {
+  color: #cbd5e1;
+  margin: 8px 0;
+}
+
+body.light-theme .ai-insight,
+body.light-theme .ai-recommendation,
+body.light-theme .retention-box {
+  background: rgba(255, 255, 255, .82);
+  border-color: rgba(15, 23, 42, .12);
+  color: #0f172a;
+}
+
+body.light-theme .ai-score-card p {
+  color: #0f172a;
+}
+
+
+/* =========================
+   ETAPA 17 - ONLINE BOOKING PUBLIC PAGE
+========================= */
+
+.public-booking-body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(190, 242, 100, .18), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(34, 197, 94, .14), transparent 30%),
+    #020617;
+  color: #f8fafc;
+}
+
+.public-booking-shell {
+  width: min(1180px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.public-hero {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.public-badge {
+  display: inline-flex;
+  padding: 9px 13px;
+  border-radius: 999px;
+  background: rgba(190, 242, 100, .12);
+  border: 1px solid rgba(190, 242, 100, .2);
+  color: #bef264;
+  font-weight: 900;
+}
+
+.public-hero h1 {
+  margin: 16px 0 10px;
+  font-size: clamp(34px, 5vw, 64px);
+  line-height: .95;
+  letter-spacing: -2px;
+}
+
+.public-hero p {
+  max-width: 720px;
+  color: #cbd5e1;
+  font-size: 17px;
+}
+
+.public-hero-card {
+  padding: 24px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, .92), rgba(30, 41, 59, .72));
+  border: 1px solid rgba(148, 163, 184, .18);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .35);
+}
+
+.public-hero-card b {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.public-hero-card span {
+  color: #bef264;
+  font-weight: 900;
+}
+
+.public-booking-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.public-booking-card,
+.public-info-card {
+  backdrop-filter: blur(18px);
+}
+
+.public-message {
+  min-height: 24px;
+  font-weight: 900;
+}
+
+.public-message.success {
+  color: #86efac;
+}
+
+.public-message.error {
+  color: #fca5a5;
+}
+
+.public-info-item,
+.public-availability,
+.public-booking-row {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+  margin-bottom: 12px;
+}
+
+.public-info-item b,
+.public-availability b {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.public-info-item span,
+.public-availability p,
+.public-booking-row p,
+.public-booking-row small {
+  color: #94a3b8;
+  margin: 4px 0;
+}
+
+.public-back-link,
+.button-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 15px;
+  border-radius: 14px;
+  background: rgba(190, 242, 100, .14);
+  color: #bef264;
+  text-decoration: none;
+  font-weight: 900;
+  border: 1px solid rgba(190, 242, 100, .22);
+}
+
+.bot-field {
+  position: absolute !important;
+  left: -9999px !important;
+  opacity: 0 !important;
+}
+
+.public-booking-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .public-hero,
+  .public-booking-grid,
+  .public-booking-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================
+   ETAPA 18 - MOBILE APP + PUSH
+========================= */
+
+.mobile-status-box {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 22px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+}
+
+.mobile-status-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, .12);
+}
+
+.mobile-status-row:last-child {
+  border-bottom: 0;
+}
+
+.mobile-status-row b {
+  color: #f8fafc;
+}
+
+.mobile-status-row span {
+  color: #bef264;
+  font-weight: 900;
+}
+
+.scheduled-push-row {
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+  margin-bottom: 10px;
+}
+
+.scheduled-push-row p,
+.scheduled-push-row small {
+  color: #94a3b8;
+  margin: 5px 0;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  body {
+    padding-bottom: 84px;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 9999;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 10px;
+    border-radius: 24px;
+    background: rgba(2, 6, 23, .88);
+    border: 1px solid rgba(148, 163, 184, .18);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .42);
+  }
+
+  .mobile-bottom-nav button {
+    min-height: 44px;
+    border-radius: 16px;
+    border: 0;
+    background: rgba(190, 242, 100, .12);
+    color: #bef264;
+    font-weight: 900;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .topbar,
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    backdrop-filter: blur(18px);
+  }
+
+  .card {
+    border-radius: 24px;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-size: 16px;
+  }
+
+  .fc-toolbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .fc .fc-toolbar-title {
+    font-size: 18px;
+  }
+}
+
+body.light-theme .mobile-status-box,
+body.light-theme .scheduled-push-row {
+  background: rgba(255, 255, 255, .85);
+  border-color: rgba(15, 23, 42, .12);
+}
+
+body.light-theme .mobile-status-row b {
+  color: #0f172a;
+}
+
+
+/* =========================
+   ETAPA 19 - VIDEO WORKOUT PLATFORM
+========================= */
+
+.video-card {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+  margin-bottom: 14px;
+}
+
+.video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #020617;
+  border: 1px solid rgba(148, 163, 184, .16);
+}
+
+.video-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-card-content h3 {
+  margin: 0 0 8px;
+  color: #f8fafc;
+}
+
+.video-card-content p {
+  color: #94a3b8;
+  margin: 0 0 12px;
+}
+
+.video-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.video-tags span {
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(190, 242, 100, .12);
+  color: #bef264;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.filters-row {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+body.light-theme .video-card {
+  background: rgba(255, 255, 255, .85);
+  border-color: rgba(15, 23, 42, .12);
+}
+
+body.light-theme .video-card-content h3 {
+  color: #0f172a;
+}
+
+@media (max-width: 820px) {
+  .video-card,
+  .filters-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================
+   ETAPA 20 - SUPPLEMENT STORE
+========================= */
+
+.product-card {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+  margin-bottom: 14px;
+}
+
+.product-image {
+  width: 110px;
+  height: 110px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(190, 242, 100, .12);
+  display: grid;
+  place-items: center;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-placeholder {
+  font-size: 42px;
+}
+
+.product-card h3,
+.order-card h3 {
+  margin: 0 0 8px;
+  color: #f8fafc;
+}
+
+.product-card p,
+.order-card p {
+  margin: 0 0 10px;
+  color: #94a3b8;
+}
+
+.cart-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+  margin-bottom: 10px;
+}
+
+.cart-total {
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(190, 242, 100, .12);
+  color: #bef264;
+  font-weight: 900;
+  margin: 12px 0;
+}
+
+.order-card {
+  padding: 16px;
+  border-radius: 22px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+  margin-bottom: 12px;
+}
+
+.big-stat {
+  font-size: clamp(30px, 5vw, 54px);
+  font-weight: 1000;
+  color: #bef264;
+  margin-top: 16px;
+}
+
+body.light-theme .product-card,
+body.light-theme .cart-row,
+body.light-theme .order-card {
+  background: rgba(255, 255, 255, .85);
+  border-color: rgba(15, 23, 42, .12);
+}
+
+body.light-theme .product-card h3,
+body.light-theme .order-card h3 {
+  color: #0f172a;
+}
+
+@media (max-width: 700px) {
+  .product-card {
+    grid-template-columns: 1fr;
+  }
+
+  .product-image {
+    width: 100%;
+    height: 180px;
+  }
+
+  .cart-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================
+   ETAPA 21 - AI NUTRITION SCANNER
+========================= */
+
+.inline-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.three-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.nutrition-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.nutrition-stats div {
+  padding: 16px;
+  border-radius: 22px;
+  background: rgba(190, 242, 100, .12);
+  border: 1px solid rgba(190, 242, 100, .18);
+}
+
+.nutrition-stats b {
+  display: block;
+  color: #bef264;
+  font-size: 24px;
+  font-weight: 1000;
+}
+
+.nutrition-stats span {
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.nutrition-entry-card {
+  padding: 16px;
+  border-radius: 22px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+  margin-bottom: 12px;
+}
+
+.nutrition-entry-card h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 8px;
+  color: #f8fafc;
+}
+
+.nutrition-entry-card h3 span {
+  color: #bef264;
+}
+
+.nutrition-entry-card p {
+  color: #94a3b8;
+  margin: 0 0 10px;
+}
+
+.body-entry-row {
+  display: grid;
+  grid-template-columns: 1.4fr .8fr .7fr .7fr .7fr;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+  margin-bottom: 10px;
+}
+
+.body-entry-row span {
+  color: #94a3b8;
+}
+
+body.light-theme .nutrition-entry-card,
+body.light-theme .body-entry-row {
+  background: rgba(255, 255, 255, .85);
+  border-color: rgba(15, 23, 42, .12);
+}
+
+body.light-theme .nutrition-entry-card h3 {
+  color: #0f172a;
+}
+
+@media (max-width: 900px) {
+  .nutrition-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .three-cols,
+  .body-entry-row,
+  .inline-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================
+   ETAPA 23 - AI BUSINESS AUTOMATION
+========================= */
+
+.ai-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.ai-kpi-grid div,
+.forecast-card,
+.recommendation-row,
+.risk-client-row,
+.campaign-card,
+.peak-hour-row {
+  border-radius: 22px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+  padding: 16px;
+}
+
+.ai-kpi-grid b {
+  display: block;
+  font-size: 26px;
+  color: #bef264;
+  font-weight: 1000;
+}
+
+.ai-kpi-grid span,
+.forecast-card p,
+.risk-client-row p,
+.campaign-card p,
+.peak-hour-row span {
+  color: #94a3b8;
+}
+
+.ai-insights-list p {
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(190, 242, 100, .1);
+  color: #e5e7eb;
+  margin: 10px 0;
+}
+
+.forecast-card {
+  margin-bottom: 14px;
+}
+
+.forecast-card h3 {
+  margin: 0;
+  font-size: 34px;
+  color: #bef264;
+}
+
+.forecast-card.secondary h3 {
+  color: #93c5fd;
+}
+
+.risk-client-row,
+.peak-hour-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.risk-client-row span {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(248, 113, 113, .14);
+  color: #fca5a5;
+  font-weight: 1000;
+}
+
+.campaign-card {
+  margin-bottom: 12px;
+}
+
+.campaign-card h3 {
+  margin: 0 0 8px;
+  color: #f8fafc;
+}
+
+.recommendation-row {
+  margin-bottom: 10px;
+  color: #f8fafc;
+  font-weight: 800;
+}
+
+body.light-theme .ai-kpi-grid div,
+body.light-theme .forecast-card,
+body.light-theme .recommendation-row,
+body.light-theme .risk-client-row,
+body.light-theme .campaign-card,
+body.light-theme .peak-hour-row {
+  background: rgba(255, 255, 255, .88);
+  border-color: rgba(15, 23, 42, .12);
+}
+
+body.light-theme .campaign-card h3,
+body.light-theme .recommendation-row {
+  color: #0f172a;
+}
+
+@media (max-width: 900px) {
+  .ai-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .risk-client-row,
+  .peak-hour-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* =========================
+   ETAPA 24 - MOBILE PUSH EXPERIENCE
+========================= */
+
+.mobile-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.mobile-status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.mobile-status-grid div,
+.offline-box,
+.push-row,
+.mobile-mini-card {
+  padding: 15px;
+  border-radius: 22px;
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .16);
+}
+
+.mobile-status-grid b {
+  display: block;
+  color: #bef264;
+  font-size: 20px;
+}
+
+.mobile-status-grid span,
+.push-row p,
+.push-row span,
+.offline-box p {
+  color: #94a3b8;
+}
+
+.phone-preview {
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 24px 18px;
+  border-radius: 42px;
+  background:
+    linear-gradient(180deg, rgba(15,23,42,.96), rgba(2,6,23,.98));
+  border: 8px solid rgba(148, 163, 184, .24);
+  box-shadow: 0 30px 80px rgba(0,0,0,.42);
+  min-height: 460px;
+}
+
+.phone-notch {
+  width: 92px;
+  height: 20px;
+  border-radius: 0 0 18px 18px;
+  background: #020617;
+  margin: -18px auto 20px;
+}
+
+.phone-preview h3 {
+  color: #f8fafc;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.mobile-mini-card {
+  margin-bottom: 12px;
+  color: #e5e7eb;
+  font-weight: 800;
+}
+
+.offline-box.offline {
+  border-color: rgba(248, 113, 113, .35);
+  background: rgba(127, 29, 29, .25);
+}
+
+.push-row {
+  margin-top: 12px;
+}
+
+.push-row b {
+  color: #f8fafc;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  body {
+    padding-bottom: 86px;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 9999;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 10px;
+    border-radius: 28px;
+    background: rgba(2, 6, 23, .86);
+    border: 1px solid rgba(148, 163, 184, .2);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 18px 50px rgba(0,0,0,.38);
+  }
+
+  .mobile-bottom-nav button {
+    padding: 10px 6px;
+    border-radius: 20px;
+    font-size: 18px;
+    min-height: auto;
+  }
+
+  .mobile-bottom-nav span {
+    display: block;
+    font-size: 10px;
+    margin-top: 3px;
+  }
+
+  .mobile-quick-actions,
+  .mobile-status-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.light-theme .mobile-status-grid div,
+body.light-theme .offline-box,
+body.light-theme .push-row,
+body.light-theme .mobile-mini-card {
+  background: rgba(255,255,255,.9);
+  border-color: rgba(15,23,42,.12);
+}
+
+body.light-theme .push-row b {
+  color: #0f172a;
+}
+
+
+/* ETAPA 25 - SAAS COMMERCIAL VERSION */
+:root{--saas-primary:#bef264;--saas-accent:#22c55e}.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}.pricing-card,.license-card,.billing-card,.audit-row,.usage-grid div{padding:18px;border-radius:26px;background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.16)}.pricing-card.featured{border-color:var(--saas-primary);box-shadow:0 25px 70px rgba(190,242,100,.15);transform:translateY(-4px)}.pricing-card h3{margin:0 0 8px;color:#f8fafc;font-size:24px}.pricing-card b{display:block;color:var(--saas-primary);font-size:28px;margin-bottom:12px}.pricing-card p{color:#94a3b8;min-height:46px}.license-card{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:16px}.license-card h3{margin:0 0 6px;color:#f8fafc}.license-card p{margin:0;color:#94a3b8}.license-card span{padding:10px 14px;border-radius:999px;color:#052e16;background:var(--saas-primary);font-weight:1000}.license-card.expired{border-color:rgba(248,113,113,.45)}.feature-list{display:flex;flex-wrap:wrap;gap:8px}.feature-list span{padding:8px 12px;border-radius:999px;background:rgba(190,242,100,.11);border:1px solid rgba(190,242,100,.18);color:#d9f99d;font-weight:800;font-size:12px}.billing-card h3{margin:0 0 10px;color:var(--saas-primary);font-size:34px}.billing-card p,.audit-row p{color:#94a3b8}.audit-row{margin-bottom:12px}.audit-row b{color:#f8fafc}.audit-row span{display:block;color:#64748b;font-size:12px;margin-top:4px}.usage-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.usage-grid b{display:block;color:var(--saas-primary);font-size:24px}.usage-grid span{color:#94a3b8}@media(max-width:900px){.pricing-grid,.usage-grid{grid-template-columns:1fr}.license-card{align-items:flex-start;flex-direction:column}}
+
+
+/* =========================
+   ETAPA 26 - AI BODY SCANNER
+========================= */
+
+.grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.body-ai-preview,
+.transformation-hero,
+.progress-photo-card,
+.measurement-row,
+.score-row {
+  padding: 18px;
+  border-radius: 26px;
+  background: rgba(15, 23, 42, .82);
+  border: 1px solid rgba(148, 163, 184, .16);
+}
+
+.body-ai-preview h3,
+.transformation-hero h3 {
+  margin: 0 0 10px;
+  color: #bef264;
+  font-size: 26px;
+}
+
+.body-ai-preview p,
+.transformation-hero p,
+.measurement-row p,
+.score-row p {
+  color: #94a3b8;
+}
+
+.body-rec-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.body-rec-list span {
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(190, 242, 100, .1);
+  color: #d9f99d;
+  font-weight: 800;
+}
+
+.transformation-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.transformation-metrics div {
+  padding: 14px;
+  border-radius: 20px;
+  background: rgba(2, 6, 23, .44);
+}
+
+.transformation-metrics b {
+  display: block;
+  color: #f8fafc;
+  font-size: 24px;
+}
+
+.transformation-metrics span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.progress-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.progress-photo-card {
+  overflow: hidden;
+}
+
+.progress-photo-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.progress-photo-card b {
+  display: block;
+  color: #f8fafc;
+}
+
+.progress-photo-card span {
+  color: #94a3b8;
+}
+
+.measurement-row,
+.score-row {
+  display: grid;
+  grid-template-columns: 1.4fr .7fr .7fr .9fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.score-row {
+  grid-template-columns: 1fr auto;
+}
+
+.measurement-row b,
+.score-row b {
+  color: #f8fafc;
+}
+
+.measurement-row span {
+  color: #e5e7eb;
+  font-weight: 800;
+}
+
+.score-row strong {
+  font-size: 26px;
+  color: #bef264;
+}
+
+body.light-theme .body-ai-preview,
+body.light-theme .transformation-hero,
+body.light-theme .progress-photo-card,
+body.light-theme .measurement-row,
+body.light-theme .score-row {
+  background: rgba(255,255,255,.92);
+  border-color: rgba(15,23,42,.12);
+}
+
+body.light-theme .progress-photo-card b,
+body.light-theme .measurement-row b,
+body.light-theme .score-row b {
+  color: #0f172a;
+}
+
+@media (max-width: 900px) {
+  .grid-two,
+  .transformation-metrics,
+  .progress-gallery,
+  .measurement-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================
+   ETAPA 27 - SOCIAL FITNESS PLATFORM
+========================= */
+
+.social-post-card,
+.challenge-card,
+.leaderboard-row,
+.badge-card,
+.community-tile,
+.social-analytics-grid div {
+  padding: 18px;
+  border-radius: 26px;
+  background: rgba(15, 23, 42, .82);
+  border: 1px solid rgba(148, 163, 184, .16);
+}
+
+.social-post-card,
+.challenge-card {
+  margin-top: 14px;
+}
+
+.social-post-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.social-post-head b,
+.challenge-card h3,
+.leaderboard-row b,
+.badge-card b,
+.community-tile h3 {
+  color: #f8fafc;
+}
+
+.social-post-head span,
+.social-post-card p,
+.challenge-card p,
+.challenge-card small,
+.leaderboard-row span,
+.badge-card span,
+.badge-card p,
+.community-tile p {
+  color: #94a3b8;
+}
+
+.social-post-head strong {
+  color: #fb7185;
+}
+
+.social-actions {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.social-comments {
+  display: grid;
+  gap: 8px;
+}
+
+.social-comments div {
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(2, 6, 23, .44);
+  color: #cbd5e1;
+}
+
+.challenge-bar {
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, .18);
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.challenge-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #bef264, #22c55e);
+}
+
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.leaderboard-row strong {
+  color: #bef264;
+  font-size: 24px;
+}
+
+.leaderboard-row em {
+  color: #bef264;
+  font-style: normal;
+  font-weight: 1000;
+}
+
+.badge-card {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.badge-card div {
+  grid-row: span 3;
+  font-size: 34px;
+}
+
+.community-wall-grid,
+.social-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.community-tile {
+  min-height: 170px;
+  background:
+    radial-gradient(circle at top right, rgba(190, 242, 100, .18), transparent 34%),
+    rgba(15, 23, 42, .84);
+}
+
+.community-tile span {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(190, 242, 100, .12);
+  color: #d9f99d;
+  font-weight: 900;
+  font-size: 12px;
+}
+
+.social-analytics-grid b {
+  display: block;
+  color: #bef264;
+  font-size: 28px;
+}
+
+.social-analytics-grid span {
+  color: #94a3b8;
+}
+
+body.light-theme .social-post-card,
+body.light-theme .challenge-card,
+body.light-theme .leaderboard-row,
+body.light-theme .badge-card,
+body.light-theme .community-tile,
+body.light-theme .social-analytics-grid div {
+  background: rgba(255,255,255,.92);
+  border-color: rgba(15,23,42,.12);
+}
+
+body.light-theme .social-post-head b,
+body.light-theme .challenge-card h3,
+body.light-theme .leaderboard-row b,
+body.light-theme .badge-card b,
+body.light-theme .community-tile h3 {
+  color: #0f172a;
+}
+
+@media (max-width: 900px) {
+  .community-wall-grid,
+  .social-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .leaderboard-row {
+    grid-template-columns: 44px 1fr;
+  }
+
+  .leaderboard-row em {
+    grid-column: 2;
+  }
+}
+
+
+/* =========================
+   ETAPA 29 - SMART GYM IOT + ACCESS CONTROL
+========================= */
+
+.access-result,
+.iot-device-row,
+.occupancy-card,
+.equipment-row,
+.locker-card,
+.health-sync-grid div {
+  padding: 18px;
+  border-radius: 26px;
+  background: rgba(15, 23, 42, .82);
+  border: 1px solid rgba(148, 163, 184, .16);
+}
+
+.access-result {
+  margin-top: 14px;
+}
+
+.access-result.allowed {
+  border-color: rgba(34, 197, 94, .45);
+  box-shadow: 0 18px 45px rgba(34, 197, 94, .10);
+}
+
+.access-result.denied {
+  border-color: rgba(248, 113, 113, .45);
+  box-shadow: 0 18px 45px rgba(248, 113, 113, .10);
+}
+
+.access-result h3 {
+  margin: 0 0 8px;
+  color: #bef264;
+}
+
+.access-result p,
+.access-result small,
+.iot-device-row span,
+.occupancy-card p,
+.occupancy-card small {
+  color: #94a3b8;
+}
+
+.access-result b {
+  display: block;
+  color: #f8fafc;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.iot-device-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.iot-device-row b,
+.equipment-row b,
+.locker-card b {
+  color: #f8fafc;
+}
+
+.iot-device-row strong {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(190, 242, 100, .12);
+  color: #d9f99d;
+}
+
+.iot-device-row.offline strong,
+.iot-device-row.alert strong {
+  background: rgba(248, 113, 113, .12);
+  color: #fecaca;
+}
+
+.occupancy-card h3 {
+  margin: 0;
+  font-size: 42px;
+  color: #bef264;
+}
+
+.capacity-bar,
+.heat-bar {
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, .18);
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.capacity-bar span,
+.heat-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #bef264, #22c55e);
+}
+
+.equipment-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 60px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.equipment-row em {
+  color: #bef264;
+  font-style: normal;
+  font-weight: 1000;
+  text-align: right;
+}
+
+.locker-grid,
+.health-sync-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.locker-card {
+  text-align: center;
+}
+
+.locker-card b {
+  display: block;
+  font-size: 24px;
+}
+
+.locker-card span {
+  color: #94a3b8;
+}
+
+.locker-card.free {
+  border-color: rgba(34, 197, 94, .4);
+}
+
+.locker-card.occupied {
+  border-color: rgba(250, 204, 21, .4);
+}
+
+.locker-card.blocked {
+  border-color: rgba(248, 113, 113, .4);
+}
+
+.health-sync-grid b {
+  display: block;
+  color: #bef264;
+  font-size: 24px;
+}
+
+.health-sync-grid span {
+  color: #94a3b8;
+}
+
+body.light-theme .access-result,
+body.light-theme .iot-device-row,
+body.light-theme .occupancy-card,
+body.light-theme .equipment-row,
+body.light-theme .locker-card,
+body.light-theme .health-sync-grid div {
+  background: rgba(255,255,255,.92);
+  border-color: rgba(15,23,42,.12);
+}
+
+body.light-theme .access-result b,
+body.light-theme .iot-device-row b,
+body.light-theme .equipment-row b,
+body.light-theme .locker-card b {
+  color: #0f172a;
+}
+
+@media (max-width: 900px) {
+  .equipment-row,
+  .locker-grid,
+  .health-sync-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .iot-device-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+.auth-card{width:min(980px,100%)}
+.auth-subtitle{margin-bottom:20px}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.auth-box{padding:20px;border-radius:24px;background:rgba(2,6,23,.46);border:1px solid rgba(148,163,184,.14)}
+.auth-box h2{margin:0 0 14px;font-size:20px}
+.auth-box-accent{border-color:rgba(140,255,0,.25);background:linear-gradient(180deg,rgba(20,83,45,.32),rgba(2,6,23,.42))}
+.form-error{min-height:18px;margin:8px 0 0;color:#fca5a5;font-weight:800}
+@media(max-width:850px){.auth-grid{grid-template-columns:1fr}.auth-card{padding:24px}.login-card h1{font-size:28px}}
